@@ -64,7 +64,7 @@
     <section id="hero" class="relative w-full h-[65vh] sm:h-[78vh] min-h-[460px] bg-afna-dark overflow-hidden flex items-end group">
         <!-- Dynamic Slides Container -->
         <div id="heroSlidesContainer" class="absolute inset-0 w-full h-full">
-            <img src="/storage/images/20261130042053-b542e0.jpg" 
+            <img src="{{ App\Support\PublicImageUrl::fromStoredPath('/storage/images/20261130042053-b542e0.jpg') }}"
                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1920&q=80';" 
                  alt="AFNA Former Ambassadors Group Photo" 
                  class="hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-100">
@@ -447,7 +447,11 @@
 
         function normalizeAssetPath(path) {
             if (!path) return '';
-            return String(path).replace(/^\/assets\//, 'assets/');
+            const value = String(path).replace(/^\/assets\//, 'assets/');
+            if (value.startsWith('/storage/images/')) {
+                return window.AFNA_IMAGE_BASE_URL + value.slice('/storage/images'.length);
+            }
+            return value;
         }
 
         function escapeHtml(value) {
@@ -911,6 +915,9 @@
         }
 
     </script>
-    <script>window.AFNA_EXPORTED_CONTENT = {{ Illuminate\Support\Js::from($siteContent) }};</script>
+    <script>
+        window.AFNA_IMAGE_BASE_URL = {{ Illuminate\Support\Js::from(App\Support\PublicImageUrl::baseUrl()) }};
+        window.AFNA_EXPORTED_CONTENT = {{ Illuminate\Support\Js::from($siteContent) }};
+    </script>
 </body>
 </html>

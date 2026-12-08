@@ -139,11 +139,11 @@
                     <article class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm" style="background:var(--section-bg)">
                         @if($item->image)
                             @if(str_starts_with($item->image, '/storage/images/') || str_starts_with($item->image, 'https://') || str_starts_with($item->image, 'http://'))
-                                <button type="button" data-gallery-open data-full-src="{{ $item->image }}" data-title="{{ $item->title }}" aria-label="View full-size {{ $item->title }}" class="block w-full overflow-hidden text-left">
-                                    <img src="{{ $item->image }}" alt="{{ $item->title }}" class="w-full h-64 object-cover transition hover:scale-[1.02]" loading="lazy">
+                                <button type="button" data-gallery-open data-full-src="{{ App\Support\PublicImageUrl::fromStoredPath($item->image) }}" data-title="{{ $item->title }}" aria-label="View full-size {{ $item->title }}" class="block w-full overflow-hidden text-left">
+                                <img src="{{ App\Support\PublicImageUrl::fromStoredPath($item->image) }}" alt="{{ $item->title }}" class="w-full h-64 object-cover transition hover:scale-[1.02]" loading="lazy">
                                 </button>
                             @else
-                                <img src="{{ $item->image }}" alt="{{ $item->title }}" class="w-full h-64 object-cover" loading="lazy">
+                                <img src="{{ App\Support\PublicImageUrl::fromStoredPath($item->image) }}" alt="{{ $item->title }}" class="w-full h-64 object-cover" loading="lazy">
                             @endif
                         @endif
                         <div class="p-5">

@@ -265,7 +265,7 @@ class CmsController extends Controller
 
     public function downloadBackup(): BinaryFileResponse
     {
-        if (config('database.default') === 'sqlite') {
+        if (config('database.default') === 'sqlite' && DB::transactionLevel() === 0) {
             DB::select('PRAGMA wal_checkpoint(FULL)');
         }
 
@@ -275,41 +275,80 @@ class CmsController extends Controller
         }
 
         $archivePath = $backupDirectory.'/afna-backup-'.now()->format('Ymd-His').'-'.Str::random(6).'.zip';
+        $stagingDirectory = $backupDirectory.'/.staging-'.Str::uuid();
+        if (! mkdir($stagingDirectory, 0755, true) && ! is_dir($stagingDirectory)) {
+            throw new RuntimeException('Could not create the backup staging directory.');
+        }
+
         $archive = new ZipArchive;
-        if ($archive->open($archivePath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
-            throw new RuntimeException('Could not create the backup archive.');
-        }
+        $archiveIsOpen = false;
 
-        if (config('database.default') === 'sqlite' &&
-            ! $archive->addFile(database_path('database.sqlite'), 'database/database.sqlite')) {
-            $archive->close();
-            throw new RuntimeException('Could not add the SQLite database to the backup.');
-        }
+        try {
+            if ($archive->open($archivePath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+                throw new RuntimeException('Could not create the backup archive.');
+            }
+            $archiveIsOpen = true;
 
-        $tables = [];
-        foreach (self::BACKUP_TABLES as $table) {
-            $tables[$table] = DB::table($table)->orderBy('id')->get()
-                ->map(static fn (object $row): array => (array) $row)
-                ->all();
-        }
-        $portableBackup = json_encode(
-            ['version' => 1, 'tables' => $tables],
-            JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE,
-        );
-        if (! $archive->addFromString('database/content.json', $portableBackup)) {
-            $archive->close();
-            throw new RuntimeException('Could not add the portable database backup.');
-        }
-        foreach (Storage::disk('public')->allFiles() as $file) {
-            if (! $archive->addFile(
-                Storage::disk('public')->path($file),
-                'storage/app/public/'.$file,
-            )) {
+            if (config('database.default') === 'sqlite' &&
+                ! $archive->addFile(database_path('database.sqlite'), 'database/database.sqlite')) {
+                throw new RuntimeException('Could not add the SQLite database to the backup.');
+            }
+
+            $tables = [];
+            foreach (self::BACKUP_TABLES as $table) {
+                $tables[$table] = DB::table($table)->orderBy('id')->get()
+                    ->map(static fn (object $row): array => (array) $row)
+                    ->all();
+            }
+            $portableBackup = json_encode(
+                ['version' => 1, 'tables' => $tables],
+                JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE,
+            );
+            if (! $archive->addFromString('database/content.json', $portableBackup)) {
+                throw new RuntimeException('Could not add the portable database backup.');
+            }
+
+            $publicDisk = Storage::disk('public');
+            foreach ($publicDisk->allFiles() as $file) {
+                $input = $publicDisk->readStream($file);
+                $stagedFile = $stagingDirectory.'/'.Str::uuid();
+                $output = fopen($stagedFile, 'wb');
+                if (! is_resource($input) || ! is_resource($output)) {
+                    if (is_resource($input)) {
+                        fclose($input);
+                    }
+                    if (is_resource($output)) {
+                        fclose($output);
+                    }
+                    throw new RuntimeException('Could not stage an uploaded file for backup.');
+                }
+
+                $copiedBytes = stream_copy_to_stream($input, $output);
+                fclose($input);
+                fclose($output);
+                if ($copiedBytes === false ||
+                    ! $archive->addFile($stagedFile, 'storage/app/public/'.$file)) {
+                    throw new RuntimeException('Could not add an uploaded file to the backup.');
+                }
+            }
+
+            if (! $archive->close()) {
+                throw new RuntimeException('Could not finish the backup archive.');
+            }
+            $archiveIsOpen = false;
+        } catch (\Throwable $exception) {
+            if ($archiveIsOpen) {
                 $archive->close();
-                throw new RuntimeException('Could not add an uploaded file to the backup.');
+            }
+            if (is_file($archivePath) && ! unlink($archivePath)) {
+                throw new RuntimeException('Could not remove an incomplete backup archive.', 0, $exception);
+            }
+            throw $exception;
+        } finally {
+            if (is_dir($stagingDirectory) && ! File::deleteDirectory($stagingDirectory)) {
+                throw new RuntimeException('Could not clean up the backup staging directory.');
             }
         }
-        $archive->close();
 
         return response()->download($archivePath, basename($archivePath))->deleteFileAfterSend();
     }
@@ -474,15 +513,15 @@ class CmsController extends Controller
         }
 
         $restoredUploads = $temporaryDirectory.'/storage/app/public';
-        $publicStorage = Storage::disk('public')->path('');
-        if (! File::cleanDirectory($publicStorage)) {
-            File::deleteDirectory($temporaryDirectory);
-            throw new RuntimeException('Could not clear the current uploaded files.');
-        }
+        $publicDisk = Storage::disk('public');
+        $publicDisk->delete($publicDisk->allFiles());
         if (is_dir($restoredUploads)) {
-            if (! File::copyDirectory($restoredUploads, $publicStorage)) {
-                File::deleteDirectory($temporaryDirectory);
-                throw new RuntimeException('Could not restore the uploaded files.');
+            foreach (File::allFiles($restoredUploads) as $file) {
+                $relativePath = str_replace('\\', '/', $file->getRelativePathname());
+                if (! $publicDisk->put($relativePath, File::get($file->getPathname()))) {
+                    File::deleteDirectory($temporaryDirectory);
+                    throw new RuntimeException('Could not restore the uploaded files.');
+                }
             }
         }
 
@@ -504,6 +543,15 @@ class CmsController extends Controller
                     );
                     foreach (array_chunk($rows, 500) as $batch) {
                         DB::table($table)->insert($batch);
+                    }
+                }
+
+                if (DB::getDriverName() === 'pgsql') {
+                    foreach (self::BACKUP_TABLES as $table) {
+                        DB::statement(
+                            "SELECT setval(pg_get_serial_sequence(?, 'id'), COALESCE(MAX(id), 1), MAX(id) IS NOT NULL) FROM \"{$table}\"",
+                            [$table],
+                        );
                     }
                 }
             });

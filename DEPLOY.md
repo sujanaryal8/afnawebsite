@@ -1,4 +1,79 @@
-# cPanel deployment
+# Deployment
+
+## Vercel deployment
+
+This Laravel CMS runs on Vercel as a Docker-based container using FrankenPHP. Vercel's container filesystem is temporary, so production uses Neon PostgreSQL for database state and Cloudflare R2 for uploaded images.
+
+### 1. Create the external services
+
+1. Create a Neon PostgreSQL database and keep its pooled host, database name, username, and password. Use Neon’s pooled connection endpoint for Vercel.
+2. Create a Cloudflare R2 bucket for site images. Create an R2 S3 API token with read/write access to that bucket, and attach a public custom domain to the bucket for image delivery.
+3. Keep the R2 account endpoint, bucket name, access key, secret key, and public domain URL.
+
+### 2. Connect the GitHub repository
+
+Import the GitHub repository into Vercel. Keep the project root set to the repository root; the included `vercel.json`, `Dockerfile`, and `Caddyfile` configure the container and route Laravel requests.
+
+Add these environment variables to the Vercel project (Production and Preview as appropriate):
+
+Use a separate Neon database and R2 bucket for Preview deployments so preview CMS edits cannot change production content.
+
+```dotenv
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://YOUR-DOMAIN
+APP_KEY=base64:GENERATE-A-UNIQUE-KEY
+
+DB_CONNECTION=pgsql
+DB_HOST=YOUR-NEON-HOST
+DB_PORT=5432
+DB_DATABASE=YOUR-DATABASE
+DB_USERNAME=YOUR-USERNAME
+DB_PASSWORD=YOUR-PASSWORD
+DB_SSLMODE=require
+
+SESSION_DRIVER=database
+CACHE_STORE=database
+QUEUE_CONNECTION=sync
+LOG_CHANNEL=stderr
+
+PUBLIC_STORAGE_DRIVER=s3
+PUBLIC_STORAGE_VISIBILITY=private
+AWS_ACCESS_KEY_ID=YOUR-R2-ACCESS-KEY
+AWS_SECRET_ACCESS_KEY=YOUR-R2-SECRET
+AWS_DEFAULT_REGION=auto
+AWS_BUCKET=YOUR-R2-BUCKET
+AWS_ENDPOINT=https://YOUR-ACCOUNT-ID.r2.cloudflarestorage.com
+AWS_URL=https://YOUR-PUBLIC-R2-DOMAIN
+AWS_USE_PATH_STYLE_ENDPOINT=true
+```
+
+Generate `APP_KEY` once with `php artisan key:generate --show`; add the result to Vercel without committing it. Set `APP_URL` to the final HTTPS domain. The R2 public domain is used to serve uploaded images; do not use the private S3 API endpoint as `AWS_URL`.
+
+R2 does not support S3 object ACL headers. Keep `PUBLIC_STORAGE_VISIBILITY=private`; public image delivery is controlled by enabling the bucket's public custom domain, not per-object ACLs.
+
+### 3. Initialize the production database
+
+Install Docker Desktop and the Vercel CLI, link this checkout to the Vercel project, then pull the Production environment into an ignored local file and run the first migration/seed from the application image:
+
+```sh
+vercel link
+vercel env pull .env.production --environment production
+docker build -t afna-vercel .
+docker run --rm --env-file .env.production afna-vercel php artisan migrate --force --seed
+```
+
+This one-time seed creates the starter administrator (`admin@afna.test` / `password`) and initial site content. Sign in immediately and change the password. Do not use `--seed` for later deployments; run only `php artisan migrate --force` when new migrations are added.
+
+### 4. Deploy and transfer existing CMS content
+
+Deploy from the Vercel dashboard or run `vercel deploy --prod`. The `/up` health route is provided by Laravel.
+
+To bring over existing local content, download a ZIP from **Account & Backup → Download backup** on the source CMS, then sign in to the new site and use **Account & Backup → Restore backup**. The restore reads the portable table data, imports it into PostgreSQL, and copies uploaded images to R2. It replaces the target CMS users too, so sign in afterward with the source site's administrator account and confirm the password and uploaded images.
+
+Keep `.env.production` private and remove it from the machine when the migration is complete. Do not commit it. The container uses `stderr` logging; view application logs in Vercel.
+
+## cPanel deployment
 
 Laravel 13 requires PHP 8.3 or newer. Confirm the hosting account also enables `pdo_sqlite`, `sqlite3`, `gd`, `fileinfo`, `zip`, `mbstring`, and `openssl`. If the host only offers PHP 8.2, it cannot run this Laravel 13 application.
 

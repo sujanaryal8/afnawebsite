@@ -185,6 +185,7 @@ class AfnaCmsTest extends TestCase
     public function test_portable_backup_can_restore_site_content(): void
     {
         Storage::fake('public');
+        Storage::disk('public')->put('images/old.jpg', 'old image');
         $admin = User::factory()->create(['is_admin' => true]);
         SiteSetting::create(['key' => 'theme', 'value' => ['primary' => '#123456']]);
 
@@ -211,6 +212,7 @@ class AfnaCmsTest extends TestCase
                 ['version' => 1, 'tables' => $tables],
                 JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE,
             ));
+            $archive->addFromString('storage/app/public/images/restored.jpg', 'restored image');
             $archive->close();
 
             SiteSetting::updateOrCreate(['key' => 'theme'], ['value' => ['primary' => '#FFFFFF']]);
@@ -221,9 +223,39 @@ class AfnaCmsTest extends TestCase
                 ->assertRedirect(route('admin.dashboard'));
 
             $this->assertSame('#123456', SiteSetting::where('key', 'theme')->firstOrFail()->value['primary']);
+            Storage::disk('public')->assertMissing('images/old.jpg');
+            Storage::disk('public')->assertExists('images/restored.jpg');
+            $this->assertSame('restored image', Storage::disk('public')->get('images/restored.jpg'));
         } finally {
             if (is_file($zipPath)) {
                 unlink($zipPath);
+            }
+        }
+    }
+
+    public function test_backup_download_includes_public_storage_files(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('images/portrait.jpg', 'image contents');
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $response = $this->actingAs($admin)
+            ->get(route('admin.backup'))
+            ->assertOk()
+            ->assertDownload();
+        $archivePath = $response->baseResponse->getFile()->getPathname();
+
+        try {
+            $archive = new ZipArchive;
+            $this->assertTrue($archive->open($archivePath) === true);
+            $this->assertSame(
+                'image contents',
+                $archive->getFromName('storage/app/public/images/portrait.jpg'),
+            );
+            $archive->close();
+        } finally {
+            if (is_file($archivePath)) {
+                unlink($archivePath);
             }
         }
     }

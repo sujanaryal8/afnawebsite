@@ -67,6 +67,7 @@ window.AFNA_ADMIN_MESSAGES = {{ Illuminate\Support\Js::from($messages->map(fn ($
     'received_at' => $message->created_at?->toIso8601String(),
 ])) }};
 const ADMIN_EMAIL = {{ Illuminate\Support\Js::from(auth()->user()->email) }};
+const IMAGE_BASE_URL = {{ Illuminate\Support\Js::from(App\Support\PublicImageUrl::baseUrl()) }};
 const ROUTES = {{ Illuminate\Support\Js::from([
     'content' => route('admin.content.update'),
     'upload' => route('admin.upload'),
@@ -89,6 +90,7 @@ function mark(){dirty=true;$('#save').classList.add('dirty');try{localStorage.se
 window.onbeforeunload=()=>dirty?'Unsaved changes':undefined;
 async function api(url,body,form,method){const options={method:method||(body===undefined?'GET':'POST'),headers:{Accept:'application/json','X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').content}};if(body!==undefined){if(form)options.body=body;else{options.body=JSON.stringify(body);options.headers['Content-Type']='application/json'}}const r=await fetch(url,options);const value=await r.json().catch(()=>({message:'The server returned an invalid response.'}));if(!r.ok)throw new Error(value.message||Object.values(value.errors||{}).flat()[0]||'Request failed.');return value}
 async function upload(file){if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw new Error('Choose a JPG, PNG, WEBP or GIF image.');if(file.size>6*1024*1024)throw new Error('Image must be no larger than 6 MB.');const data=new FormData();data.append('image',file);return(await api(ROUTES.upload,data,true)).path}
+function imageUrl(path){return path&&path.startsWith('/storage/images/')?IMAGE_BASE_URL+path.slice('/storage/images'.length):path||''}
 function normalizeContent(content){
   if(!content||typeof content!=='object'||Array.isArray(content)||!content.theme||typeof content.theme!=='object')throw new Error('Website content is missing required settings.');
   ['theme','branding','texts','styles','hero'].forEach(k=>{if(!content[k]||typeof content[k]!=='object'||Array.isArray(content[k]))content[k]={}});
@@ -117,7 +119,7 @@ function field(label,get,set,type='text'){
 function sel(label,opts,get,set){const s=el('select');opts.forEach(o=>{const[v,l]=Array.isArray(o)?o:[o,o];s.append(el('option',{value:v},l))});const first=Array.isArray(opts[0])?opts[0][0]:opts[0];s.value=get()||first;s.onchange=()=>{set(s.value);mark()};return el('label',{class:'f'},el('span',{},label),s)}
 function chk(label,get,set){const c=el('input',{type:'checkbox'});c.checked=!!get();c.onchange=()=>{set(c.checked);mark()};return el('label',{class:'f chk'},c,el('span',{},label))}
 function img(label,get,set){
-  const p=el('img',{class:'th'}),u=()=>{const v=get();p.src=v||'';p.style.display=v?'block':'none'};
+  const p=el('img',{class:'th'}),u=()=>{const v=get();p.src=imageUrl(v);p.style.display=v?'block':'none'};
   const f=el('input',{type:'file',accept:'image/jpeg,image/png,image/webp,image/gif'});
   f.onchange=async()=>{if(!f.files[0])return;try{toast('Uploading…');set(await upload(f.files[0]));u();mark();toast('Uploaded ✓ — click Save to publish')}catch(e){toast(e.message,1)}f.value=''};
   u();return el('div',{class:'f'},el('span',{},label),el('div',{class:'imgrow'},p,f,el('button',{class:'btn s',type:'button',onclick:()=>{set('');u();mark()}},'Remove')))}
