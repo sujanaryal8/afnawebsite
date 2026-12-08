@@ -1,0 +1,472 @@
+{
+  "theme": {
+    "primary": "#0B3B8C",
+    "accent": "#1D63DC",
+    "dark": "#061E4A",
+    "light": "#EBF3FF",
+    "crimson": "#DC143C",
+    "pageBg": "#F8FAFC",
+    "secA": "#FFFFFF",
+    "secB": "#F8FAFC",
+    "footerBg": "#020617",
+    "fontHead": "Playfair Display",
+    "fontBody": "Playfair Display",
+    "fontSerif": "Playfair Display"
+  },
+  "branding": {
+    "site_title": "AFNA - Association of Former Nepali Ambassadors",
+    "logo": ""
+  },
+  "texts": {
+    "aboutVision": "To be the premier consultative forum of diplomatic expertise, dedicated to elevating Nepal’s dignity and safeguarding national interests on the global stage.",
+    "aboutMission": "To bring together former ambassadors to share their experience, advise on foreign policy and diplomacy, and support Nepal’s national interest. (Edit this text in the CMS.)"
+  },
+  "styles": {},
+  "hero": {
+    "photos": [
+      {
+        "image": "uploads/20261130042053-b542e0.jpg",
+        "caption": ""
+      },
+      {
+        "image": "uploads/20261130042058-af8b9a.jpg",
+        "caption": ""
+      }
+    ],
+    "rotation_seconds": 5,
+    "overlay": 100
+  },
+  "objectives": [
+    {
+      "text": "Provide a consultative forum for former Nepali ambassadors"
+    },
+    {
+      "text": "Offer expert advice on foreign policy and diplomacy"
+    },
+    {
+      "text": "Promote Nepal’s national interest and image abroad"
+    },
+    {
+      "text": "Strengthen fellowship among members"
+    }
+  ],
+  "popup_auto": true,
+  "popup_delay": 0.5,
+  "popups": [
+    {
+      "enabled": true,
+      "badge": "",
+      "name": "",
+      "title": "",
+      "photo": "",
+      "popup_image": "uploads/20261130041954-a0c1fe.png",
+      "paragraphs": [],
+      "sign_off": ""
+    },
+    {
+      "enabled": false,
+      "badge": "Notice",
+      "name": "",
+      "title": "",
+      "photo": "",
+      "popup_image": "",
+      "paragraphs": [],
+      "sign_off": ""
+    }
+  ],
+  "executive_committee": [
+    {
+      "name": "Amb. Dr. Shankar Sharma",
+      "role": "President",
+      "subtitle": "Association of Former Nepali Ambassadors",
+      "photo": "uploads/20261130042143-a93b18.png",
+      "badge_color": "primary",
+      "is_president": false
+    },
+    {
+      "name": "Amb. [Name]",
+      "role": "Vice President",
+      "subtitle": "AFNA",
+      "photo": "",
+      "badge_color": "accent",
+      "is_president": false
+    },
+    {
+      "name": "Amb. [Name]",
+      "role": "Secretary",
+      "subtitle": "AFNA",
+      "photo": "",
+      "badge_color": "dark",
+      "is_president": false
+    },
+    {
+      "name": "Amb. [Name]",
+      "role": "Treasurer",
+      "subtitle": "AFNA",
+      "photo": "",
+      "badge_color": "slate",
+      "is_president": false
+    },
+    {
+      "name": "",
+      "role": "",
+      "subtitle": "",
+      "photo": "",
+      "badge_color": "primary"
+    }
+  ],
+  "members": [
+    {
+      "name": "Amb. [Full Name 1]",
+      "short_name": "Amb. [Name 1]",
+      "host_mission": "Country A",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "photo": "",
+      "role_line": "Former Ambassador",
+      "sub_line": "Joint Secretary, MoFA",
+      "summary": "Replace this with a short summary of the ambassador's diplomatic career and contributions.",
+      "tag": "Career Diplomat",
+      "bio": "Replace this with the full diplomatic biography shown when 'Read Full Bio' is clicked.",
+      "full_post": "Country A | 20XX – 20XX",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "Amb. [Full Name 2]",
+      "short_name": "Amb. [Name 2]",
+      "host_mission": "Country B",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "photo": "",
+      "role_line": "Former Ambassador",
+      "sub_line": "Former Foreign Secretary",
+      "summary": "Replace this with a short summary of the ambassador's diplomatic career and contributions.",
+      "tag": "Career Diplomat",
+      "bio": "Replace this with the full diplomatic biography shown when 'Read Full Bio' is clicked.",
+      "full_post": "Country B | 20XX – 20XX",
+      "gradient": "from-afna-accent to-afna-primary"
+    },
+    {
+      "name": "Amb. [Full Name 3]",
+      "short_name": "Amb. [Name 3]",
+      "host_mission": "Country C",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "photo": "",
+      "role_line": "Former Ambassador",
+      "sub_line": "Political Appointee",
+      "summary": "Replace this with a short summary of the ambassador's diplomatic career and contributions.",
+      "tag": "Non-career",
+      "bio": "Replace this with the full diplomatic biography shown when 'Read Full Bio' is clicked.",
+      "full_post": "Country C | 20XX – 20XX",
+      "gradient": "from-afna-dark to-slate-700"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    },
+    {
+      "name": "",
+      "short_name": "",
+      "photo": "",
+      "host_mission": "",
+      "host_label": "Host Mission",
+      "badge": "Envoy",
+      "role_line": "",
+      "sub_line": "",
+      "summary": "",
+      "tag": "",
+      "bio": "",
+      "full_post": "",
+      "gradient": "from-afna-primary to-afna-dark"
+    }
+  ],
+  "news_events": [
+    {
+      "category": "News",
+      "title": "Sample news headline",
+      "meta": "1 Jan 2026",
+      "icon": "fa-newspaper",
+      "description": "Replace with your news summary.",
+      "link_text": "Read more →",
+      "link_url": "#",
+      "header_style": "primary",
+      "external": false
+    },
+    {
+      "category": "Event",
+      "title": "Sample event",
+      "meta": "Kathmandu",
+      "icon": "fa-calendar",
+      "description": "Replace with event details.",
+      "link_text": "Details →",
+      "link_url": "#",
+      "header_style": "dark",
+      "external": false
+    },
+    {
+      "category": "Statement",
+      "title": "Sample statement",
+      "meta": "AFNA Secretariat",
+      "icon": "fa-bullhorn",
+      "description": "Replace with statement text.",
+      "link_text": "Read more →",
+      "link_url": "#",
+      "header_style": "accent",
+      "external": false
+    }
+  ],
+  "gallery": [
+    {
+      "image": "",
+      "title": "Sample photo 1",
+      "tag": "Events"
+    },
+    {
+      "image": "",
+      "title": "Sample photo 2",
+      "tag": "Meetings"
+    },
+    {
+      "image": "",
+      "title": "Sample photo 3",
+      "tag": "Visits"
+    }
+  ]
+}
