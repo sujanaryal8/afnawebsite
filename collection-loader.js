@@ -8,22 +8,19 @@
             key: 'members',
             textPrefix: 'profilesPage',
             title: 'Profile of Former Ambassadors',
-            description: 'Browse the full AFNA diplomatic directory and member biographies.',
-            back: 'profile-of-members/'
+            description: 'Browse the full AFNA diplomatic directory and member biographies.'
         },
         news: {
             key: 'news_events',
             textPrefix: 'newsPage',
             title: 'Official News & AFNA Events',
-            description: 'Read AFNA announcements, news, statements, and event details.',
-            back: 'news-events/'
+            description: 'Read AFNA announcements, news, statements, and event details.'
         },
         gallery: {
             key: 'gallery',
             textPrefix: 'galleryPage',
             title: 'AFNA Photo Gallery',
-            description: 'Explore photographs from AFNA events, meetings, and visits.',
-            back: 'gallery/'
+            description: 'Explore photographs from AFNA events, meetings, and visits.'
         }
     };
     const page = pages[type];
@@ -38,7 +35,9 @@
         return;
     }
 
-    document.querySelector('.collection-back').href = `${basePath}${page.back}`;
+    const backLink = document.querySelector('.collection-back');
+    backLink.href = basePath;
+    backLink.textContent = '← Back to Home';
     heading.textContent = page.title;
     description.textContent = page.description;
 

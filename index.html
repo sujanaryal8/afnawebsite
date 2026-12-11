@@ -957,15 +957,18 @@
             document.querySelectorAll('section').forEach(section => {
                 if (pageYOffset >= section.offsetTop - 120) currentSection = section.id;
             });
-            setActiveRoute(sectionRoutes[currentSection] || 'home');
+            selectedRoute = sectionRoutes[currentSection] || 'home';
+            setActiveRoute(selectedRoute);
         });
 
         async function initializeSite() {
             window.configureAfnaCmsLink();
             await loadSiteContent();
             showRoute(selectedRoute, 'instant');
-            if (!new URLSearchParams(location.search).has('preview') && popupAuto) {
-                setTimeout(() => openWelcomePopup(0), popupDelay);
+            if (!new URLSearchParams(location.search).has('preview') && popupAuto && selectedRoute === 'home') {
+                setTimeout(() => {
+                    if (selectedRoute === 'home') openWelcomePopup(0);
+                }, popupDelay);
             }
         }
 
