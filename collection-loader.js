@@ -164,6 +164,37 @@
         profileDialog.showModal();
     }
 
+    function makeNewsDescription(description) {
+        const previewLength = 280;
+        const fullText = window.getAfnaTextExcerpt(description, Infinity);
+        if (fullText.length <= previewLength) {
+            return richTextElement('div', 'rich-text', description);
+        }
+
+        const preview = richTextElement(
+            'div',
+            'rich-text',
+            window.getAfnaTextExcerpt(description, previewLength),
+        );
+        const full = richTextElement('div', 'rich-text', description);
+        full.hidden = true;
+
+        const toggle = element('button', 'collection-action news-read-more', 'Read more');
+        toggle.type = 'button';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.addEventListener('click', () => {
+            const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+            preview.hidden = expanded;
+            full.hidden = !expanded;
+            toggle.setAttribute('aria-expanded', String(expanded));
+            toggle.textContent = expanded ? 'Read less' : 'Read more';
+        });
+
+        const descriptionBlock = element('div', 'news-description');
+        descriptionBlock.append(preview, full, toggle);
+        return descriptionBlock;
+    }
+
     function makeNews(item) {
         const card = element('article', 'collection-card');
         addImage(card, item.photo, item.title);
@@ -171,7 +202,7 @@
         if (item.category) body.append(element('p', 'collection-tag', item.category));
         body.append(element('h2', '', item.title || 'AFNA News'));
         if (item.meta) body.append(element('p', 'collection-meta', item.meta));
-        if (item.description) body.append(richTextElement('div', 'rich-text', item.description));
+        if (item.description) body.append(makeNewsDescription(item.description));
         const text = String(item.link_text || 'Read more').replace(/\s*\u00e2\u2020\u2019$/, '');
         const target = String(item.link_url || '').trim();
         if (target && target !== '#') {
