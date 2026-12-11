@@ -30,6 +30,9 @@
       {
         "image": "uploads/20261130042058-af8b9a.jpg",
         "caption": ""
+      },
+      {
+        "image": "uploads/president-with-newly-joined-afna-members.jpeg"
       }
     ],
     "rotation_seconds": 5,
@@ -43,7 +46,7 @@
       "text": "Offer expert advice on foreign policy and diplomacy"
     },
     {
-      "text": "Promote Nepalâ€™s national interest and image abroad"
+      "text": "Promote Nepal's national interest and image abroad"
     },
     {
       "text": "Strengthen fellowship among members"
@@ -57,16 +60,6 @@
       "title": "",
       "photo": "",
       "popup_image": "uploads/20261130041954-a0c1fe.png",
-      "paragraphs": [],
-      "sign_off": ""
-    },
-    {
-      "enabled": false,
-      "badge": "Notice",
-      "name": "",
-      "title": "",
-      "photo": "",
-      "popup_image": "",
       "paragraphs": [],
       "sign_off": ""
     }
