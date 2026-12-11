@@ -77,14 +77,20 @@ class HomeController extends Controller
         $settings = SiteSetting::query()->whereIn('key', ['theme', 'texts', 'branding'])->get()->mapWithKeys(
             fn (SiteSetting $setting): array => [$setting->key => $setting->value],
         );
+        $texts = $settings->get('texts', []);
+        $pageTextPrefix = [
+            'profiles' => 'profilesPage',
+            'news' => 'newsPage',
+            'gallery' => 'galleryPage',
+        ][$type];
 
         return view('collection', [
             'type' => $type,
-            'pageTitle' => $title,
-            'description' => $description,
+            'pageTitle' => $texts[$pageTextPrefix.'Title'] ?? $title,
+            'description' => $texts[$pageTextPrefix.'Description'] ?? $description,
             'items' => $items,
             'theme' => $settings->get('theme', []),
-            'texts' => $settings->get('texts', []),
+            'texts' => $texts,
             'branding' => $settings->get('branding', []),
             'pageType' => $type,
         ]);

@@ -111,9 +111,19 @@ class AfnaCmsTest extends TestCase
     public function test_admin_can_save_site_content_and_the_homepage_uses_it(): void
     {
         $admin = User::factory()->create(['is_admin' => true]);
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('profilesPageTitle')
+            ->assertSee('newsPageDescription')
+            ->assertSee('galleryPageTitle');
+
         $content = $this->validContent();
         $content['theme']['primary'] = '#123456';
         $content['texts']['heroTagline'] = 'Updated AFNA headline';
+        $content['texts']['profilesPageTitle'] = 'Editable profile directory';
+        $content['texts']['newsPageDescription'] = 'Editable news introduction';
+        $content['texts']['galleryPageTitle'] = 'Editable photo collection';
         $content['members'] = [[
             'name' => 'CMS Ambassador',
             'short_name' => 'CMS Ambassador',
@@ -153,17 +163,20 @@ class AfnaCmsTest extends TestCase
             ->assertSee(route('gallery.index'));
         $this->get(route('profiles.index'))
             ->assertOk()
+            ->assertSee('Editable profile directory')
             ->assertSee('CMS Ambassador')
             ->assertSee('CMS full diplomatic biography')
             ->assertSee('Full Profile');
         $this->get(route('news.index'))
             ->assertOk()
+            ->assertSee('Editable news introduction')
             ->assertSee('CMS News Story')
             ->assertSee('CMS full news story')
             ->assertSee('Read more')
             ->assertSee('https://example.test/afna-news');
         $this->get(route('gallery.index'))
             ->assertOk()
+            ->assertSee('Editable photo collection')
             ->assertSee('CMS Gallery Photo')
             ->assertSee('/storage/images/cms-photo.jpg')
             ->assertSee('data-gallery-open', false)

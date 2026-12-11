@@ -29,12 +29,12 @@ The seeder creates `admin@afna.test` with password `password`. This is a local-o
 - **Messages:** review contact submissions, mark them read/unread, or delete them.
 - **Account & Backup:** change the admin login email (username) and password; download or restore a ZIP backup of the database and uploaded images.
 
-The homepage's **View More Profiles**, **View More News & Events**, and **View More Photos** buttons open full directory pages at `/profiles`, `/news`, and `/gallery`. Profiles show a short introduction with an expandable **Full Profile** biography. News cards link to their configured URL and show the CMS link text (such as **Read more**) when a URL is set. Click a gallery photo to open it full-size.
+The homepage's **View More Profiles**, **View More News & Events**, and **View More Photos** buttons open full directory pages. On the Laravel site, profiles, news, gallery items, and the full-page headings are editable from the CMS dashboard. Profiles show biographies, news shows full descriptions and configured links, and gallery photos open full-size.
 
 The right-hand iframe previews the real page as you edit; **Save** persists your changes. The browser also keeps a draft while you work. Contact submissions are stored in the database; email notifications are sent when mail is configured.
 
 ## Deploy
 
-GitHub Pages menu destinations use clean paths such as `/afnawebsite/gallery/`. Keep the route folders and `route-loader.js` alongside `index.html` when publishing; they load the shared homepage and scroll to the selected section.
+GitHub Pages menu destinations use clean paths such as `/afnawebsite/gallery/`. Keep the route folders, full-directory page folders, `route-loader.js`, `collection-loader.js`, `collection.css`, and the `data` directory alongside `index.html` when publishing. Menu routes load the shared homepage and scroll to the selected section; **View More** routes load all entries from `data/content.json`.
 
 See [DEPLOY.md](./DEPLOY.md) for cPanel deployment instructions.

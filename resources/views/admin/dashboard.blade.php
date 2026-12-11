@@ -81,6 +81,14 @@ const ROUTES = {{ Illuminate\Support\Js::from([
 ]) }};
 const FONTS=['Plus Jakarta Sans','Merriweather','Playfair Display','Poppins','Inter','Lora','Roboto','Montserrat','Open Sans','Nunito','Mukta','Noto Sans Devanagari'];
 const PRESETS={'AFNA Blue':['#0B3B8C','#1D63DC','#061E4A','#EBF3FF','#DC143C'],'Forest Green':['#166534','#16A34A','#052E16','#ECFDF5','#B91C1C'],'Maroon':['#7F1D1D','#B91C1C','#3B0A0A','#FEF2F2','#DC143C'],'Teal':['#0F766E','#14B8A6','#042F2E','#F0FDFA','#E11D48'],'Charcoal & Gold':['#1F2937','#B45309','#111827','#FEF9EE','#B91C1C']};
+const COLLECTION_PAGE_TEXTS=[
+  {key:'profilesPageTitle',label:'Profiles page title',group:'Full directory pages',def:'Profile of Former Ambassadors'},
+  {key:'profilesPageDescription',label:'Profiles page introduction',group:'Full directory pages',def:'Browse the full AFNA diplomatic directory and member biographies.'},
+  {key:'newsPageTitle',label:'News page title',group:'Full directory pages',def:'Official News & AFNA Events'},
+  {key:'newsPageDescription',label:'News page introduction',group:'Full directory pages',def:'Read AFNA announcements, news, statements, and event details.'},
+  {key:'galleryPageTitle',label:'Gallery page title',group:'Full directory pages',def:'AFNA Photo Gallery'},
+  {key:'galleryPageDescription',label:'Gallery page introduction',group:'Full directory pages',def:'Explore photographs from AFNA events, meetings, and visits.'}
+];
 const $=s=>document.querySelector(s);
 const el=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a){if(k==='class')e.className=a[k];else if(k.startsWith('on'))e[k]=a[k];else if(k==='value')e.value=a[k];else e.setAttribute(k,a[k])}c.flat().forEach(x=>{if(x!=null)e.append(x.nodeType?x:document.createTextNode(x))});return e};
 let D=null,TEXTS=[],MESSAGES=[],dirty=false,tab='theme',tt;
@@ -104,6 +112,7 @@ async function start(){
     D=normalizeContent(window.AFNA_ADMIN_CONTENT);MESSAGES=messages;
     const doc=new DOMParser().parseFromString(html,'text/html');
     TEXTS=[...doc.querySelectorAll('[data-cms]')].map(e=>({key:e.dataset.cms,label:e.dataset.label,group:e.dataset.group,def:e.textContent.replace(/\s+/g,' ').trim()}));
+    TEXTS.push(...COLLECTION_PAGE_TEXTS);
     try{const draft=localStorage.getItem('afna-cms-draft');if(draft){D=normalizeContent(JSON.parse(draft));dirty=true;$('#save').classList.add('dirty');toast('Your browser draft was restored. Save to publish it.')}}catch(e){toast('Could not restore the browser draft: '+e.message,true)}
     const tabs=[['theme','Colors & Fonts'],['hero','Hero'],['popups','Popups'],['text','Text'],['members','Members'],['committee','Committee'],['news','News'],['gallery','Gallery'],['messages','Messages'],['account','Account & Backup']];
     $('#tabs').replaceChildren(...tabs.map(([key,label])=>el('button',{'data-k':key,onclick:async()=>{tab=key;if(key==='messages'){try{MESSAGES=await api(ROUTES.messages)}catch(e){toast(e.message,true)}}draw()}},label)));
@@ -179,7 +188,7 @@ committee(){return [...head('Executive Committee','Office bearers shown in the A
 members(){return [...head('Members – Former Ambassadors','Edit profile cards and full biographies shown on the homepage and full Profiles page.'),
   list(()=>D.members,[{k:'name',l:'Full name'},{k:'short_name',l:'Name on card'},{k:'photo',l:'Photo',t:'img'},{k:'host_mission',l:'Country / mission'},{k:'full_post',l:'Post & tenure (in bio popup)'},{k:'badge',l:'Small badge'},{k:'tag',l:'Tag (bottom of card)'},{k:'role_line',l:'Role'},{k:'sub_line',l:'Sub-line'},{k:'gradient',l:'Card header colour',t:'sel',o:[['from-afna-primary to-afna-dark','Main → Dark'],['from-afna-accent to-afna-primary','Accent → Main'],['from-afna-dark to-slate-700','Dark → Grey'],['from-afna-crimson to-afna-dark','Red → Dark']]},{k:'summary',l:'Short summary',t:'area'},{k:'bio',l:'Full biography',t:'area'}],{name:'',short_name:'',photo:'',host_mission:'',host_label:'Host Mission',badge:'Envoy',role_line:'',sub_line:'',summary:'',tag:'',bio:'',full_post:'',gradient:'from-afna-primary to-afna-dark'},i=>i.name)]},
 news(){return [...head('News & Events','Edit news and event cards shown on the homepage and full News page.'),
-  list(()=>D.news_events,[{k:'category',l:'Label (News/Event…)'},{k:'title',l:'Title'},{k:'photo',l:'Photo (optional)',t:'img'},{k:'meta',l:'Date / place'},{k:'description',l:'Description',t:'area'},{k:'link_text',l:'Link text'},{k:'link_url',l:'Link address (URL)'},{k:'icon',l:'Icon (Font Awesome name, e.g. fa-calendar)'},{k:'header_style',l:'Header colour',t:'sel',o:[['primary','Main'],['dark','Dark'],['accent','Accent']]},{k:'external',l:'Opens in new tab',t:'chk'}],{category:'News',title:'',photo:'',meta:'',description:'',link_text:'Read more →',link_url:'#',header_style:'primary',icon:'fa-newspaper'},i=>i.title)]},
+  list(()=>D.news_events,[{k:'category',l:'Label (News/Event…)'},{k:'title',l:'Title'},{k:'photo',l:'Photo (optional)',t:'img'},{k:'meta',l:'Date / place'},{k:'description',l:'Description',t:'area'},{k:'link_text',l:'Link text'},{k:'link_url',l:'Link address (URL)'},{k:'icon',l:'Icon (Font Awesome name, e.g. fa-calendar)'},{k:'header_style',l:'Header colour',t:'sel',o:[['primary','Main'],['dark','Dark'],['accent','Accent']]},{k:'external',l:'Opens in new tab',t:'chk'}],{category:'News',title:'',photo:'',meta:'',description:'',link_text:'Read more',link_url:'#',header_style:'primary',icon:'fa-newspaper'},i=>i.title)]},
 gallery(){return [...head('Photo Gallery','Edit photos shown on the homepage and full Gallery page.'),
   list(()=>D.gallery,[{k:'image',l:'Photo',t:'img'},{k:'title',l:'Title'},{k:'tag',l:'Tag'}],{image:'',title:'',tag:''},i=>i.title)]},
 messages(){

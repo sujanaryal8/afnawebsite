@@ -425,7 +425,7 @@
       "meta": "1 Jan 2026",
       "icon": "fa-newspaper",
       "description": "Replace with your news summary.",
-      "link_text": "Read more â†’",
+      "link_text": "Read more",
       "link_url": "#",
       "header_style": "primary",
       "external": false
@@ -436,7 +436,7 @@
       "meta": "Kathmandu",
       "icon": "fa-calendar",
       "description": "Replace with event details.",
-      "link_text": "Details â†’",
+      "link_text": "Details",
       "link_url": "#",
       "header_style": "dark",
       "external": false
@@ -447,7 +447,7 @@
       "meta": "AFNA Secretariat",
       "icon": "fa-bullhorn",
       "description": "Replace with statement text.",
-      "link_text": "Read more â†’",
+      "link_text": "Read more",
       "link_url": "#",
       "header_style": "accent",
       "external": false
