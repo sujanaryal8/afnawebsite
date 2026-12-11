@@ -40,6 +40,19 @@
         return window.DOMPurify.sanitize(html);
     };
 
+    window.getAfnaTextExcerpt = function (markdown, maxLength = 180) {
+        const content = document.createElement('div');
+        const html = window.renderAfnaRichText(markdown)
+            .replace(/<br\s*\/?>|<\/(?:p|li|h[1-6]|blockquote|pre)\s*>/gi, ' ');
+        content.innerHTML = html;
+        const text = (content.textContent || '').replace(/\s+/g, ' ').trim();
+        if (text.length <= maxLength) return text;
+
+        const wordBoundary = text.lastIndexOf(' ', maxLength);
+        const end = wordBoundary >= maxLength * 0.7 ? wordBoundary : maxLength;
+        return `${text.slice(0, end).trimEnd()}…`;
+    };
+
     try {
         const configuredUrl = String(window.AFNA_BACKEND_URL || '').trim();
         if (configuredUrl) {

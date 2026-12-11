@@ -704,23 +704,30 @@
                     const badgeClass = item.header_style === 'dark' ? 'bg-amber-500 text-slate-900' : 'bg-white/20 text-white';
                     const targetAttr = item.external ? 'target="_blank" rel="noopener"' : '';
                     const extIcon = item.external ? '<i class="fa-solid fa-arrow-up-right-from-square ms-1.5"></i>' : '';
+                    const descriptionExcerpt = window.getAfnaTextExcerpt(item.description || '', 180);
+                    const descriptionHtml = window.renderAfnaRichText(descriptionExcerpt, true);
+                    const linkUrl = String(item.link_url || '').trim();
+                    const hasSafeLink = /^(https?:\/\/|mailto:|\/(?!\/)|#)/i.test(linkUrl);
+                    const linkHtml = linkUrl && linkUrl !== '#' && hasSafeLink
+                        ? `<a href="${linkUrl}" ${targetAttr} class="inline-flex items-center text-xs font-bold text-afna-primary hover:underline">
+                                ${item.link_text || 'Read more'} ${extIcon}
+                            </a>`
+                        : '';
                     return `
                         <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
                             ${item.photo ? `<img src="${normalizeAssetPath(item.photo)}" alt="${item.title}" class="w-full h-40 object-cover">` : ''}
                             <div>
                                 <div class="p-6 ${hClass}">
-                                    <span class="text-[10px] ${badgeClass} px-2.5 py-0.5 rounded font-bold uppercase tracking-wider">${item.category}</span>
+                                    <span class="text-[10px] ${badgeClass} px-2.5 py-0.5 rounded font-bold uppercase tracking-wider">${item.category || ''}</span>
                                     <h3 class="text-lg sm:text-xl font-bold mt-2">${item.title}</h3>
-                                    <p class="text-xs text-blue-200 mt-2"><i class="fa-solid ${item.icon || 'fa-newspaper'} me-1"></i> ${item.meta}</p>
+                                    ${item.meta ? `<p class="text-xs text-blue-200 mt-2"><i class="fa-solid ${item.icon || 'fa-newspaper'} me-1"></i> ${item.meta}</p>` : ''}
                                 </div>
                                 <div class="p-6">
-                                    <div class="rich-text text-sm text-slate-600 leading-relaxed">${window.renderAfnaRichText(item.description || '')}</div>
+                                    <div class="rich-text text-sm text-slate-600 leading-relaxed">${descriptionHtml}</div>
                                 </div>
                             </div>
                             <div class="px-6 pb-6">
-                                <a href="${item.link_url}" ${targetAttr} class="inline-flex items-center text-xs font-bold text-afna-primary hover:underline">
-                                    ${item.link_text} ${extIcon}
-                                </a>
+                                ${linkHtml}
                             </div>
                         </div>
                     `;

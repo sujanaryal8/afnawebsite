@@ -274,7 +274,11 @@ collections:
                 required: false
                 hint: "Recommended size: 1200 × 675 px (16:9 landscape)."
               - { label: Date or place, name: meta, widget: string, required: false }
-              - { label: Description, name: description, widget: richtext, required: false }
+              - label: Full description
+                name: description
+                widget: richtext
+                required: false
+                hint: "The full text appears on the News & Events page; the homepage automatically shows a short 180-character excerpt."
               - { label: Link label, name: link_text, widget: string, required: false }
               - { label: Link URL, name: link_url, widget: string, required: false }
               - { label: Icon name, name: icon, widget: string, required: false }
