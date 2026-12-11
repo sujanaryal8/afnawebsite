@@ -59,6 +59,28 @@
         .marquee-container.paused .marquee-track {
             animation-play-state: paused;
         }
+        .exec-committee-container {
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+        }
+        .exec-committee-container::-webkit-scrollbar { display: none; }
+        .exec-committee-track {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .exec-committee-card {
+            flex: 0 0 85%;
+            scroll-snap-align: start;
+        }
+        @media (min-width: 640px) {
+            .exec-committee-card { flex-basis: calc((100% - 1.5rem) / 2); }
+        }
+        @media (min-width: 1024px) {
+            .exec-committee-card { flex-basis: calc((100% - 4.5rem) / 4); }
+        }
     </style>
 </head>
 <body class="text-slate-800 font-sans antialiased selection:bg-afna-primary selection:text-white">
@@ -210,7 +232,19 @@
                     <h3 class="text-2xl sm:text-3xl font-extrabold text-afna-dark mt-1" data-cms="execTitle" data-label="Committee title" data-group="3. About & Committee">Executive Committee</h3>
                     <p class="text-xs sm:text-sm text-slate-500 mt-2" data-cms="execSub" data-label="Committee description" data-group="3. About & Committee">Current office bearers leading the Association of Former Nepali Ambassadors</p>
                 </div>
-                <div id="execCommitteeGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                <div class="flex items-center gap-3">
+                    <button id="execCommitteePrev" type="button" onclick="scrollExecutiveCommittee(-1)" aria-label="Previous executive committee members"
+                        class="hidden flex-shrink-0 w-10 h-10 bg-white hover:bg-afna-primary hover:text-white text-slate-800 rounded-full shadow border border-slate-200 flex items-center justify-center transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-chevron-left text-sm"></i>
+                    </button>
+                    <div id="execCommitteeCarousel" class="exec-committee-container min-w-0 flex-1" role="region" aria-label="Executive Committee members" tabindex="0">
+                        <div id="execCommitteeTrack" class="exec-committee-track items-stretch"></div>
+                    </div>
+                    <button id="execCommitteeNext" type="button" onclick="scrollExecutiveCommittee(1)" aria-label="Next executive committee members"
+                        class="hidden flex-shrink-0 w-10 h-10 bg-white hover:bg-afna-primary hover:text-white text-slate-800 rounded-full shadow border border-slate-200 flex items-center justify-center transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -568,14 +602,14 @@
                     dark: 'bg-afna-dark',
                     slate: 'bg-slate-700'
                 };
-                const grid = document.getElementById('execCommitteeGrid');
-                grid.innerHTML = data.executive_committee.map(exec => {
+                const track = document.getElementById('execCommitteeTrack');
+                track.innerHTML = data.executive_committee.map(exec => {
                     const bgClass = badgeMap[exec.badge_color] || 'bg-afna-primary';
                     const clickAttr = exec.is_president ? `onclick="openWelcomePopup(0)"` : '';
                     const cursorClass = exec.is_president ? 'cursor-pointer group' : '';
                     const hintHtml = exec.is_president ? `<p class="text-[11px] text-afna-primary font-semibold mt-2 group-hover:underline">Read Message &rarr;</p>` : '';
                     return `
-                        <div ${clickAttr} class="bg-white border border-slate-200 rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition ${cursorClass}">
+                        <div ${clickAttr} class="exec-committee-card bg-white border border-slate-200 rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition ${cursorClass}">
                             <div class="w-24 h-24 rounded-full mx-auto bg-blue-100 border-4 border-afna-light overflow-hidden mb-4">
                                 <img src="${normalizeAssetPath(exec.photo)}" onerror="this.onerror=null;this.src=AVATAR" alt="${exec.name}" class="w-full h-full object-cover">
                             </div>
@@ -586,6 +620,7 @@
                         </div>
                     `;
                 }).join('');
+                updateExecutiveCommitteeCarousel();
             }
 
             // Members Directory
@@ -998,6 +1033,29 @@
             container.scrollBy({ left: direction === 'left' ? -340 : 340, behavior: 'smooth' });
             setTimeout(() => container.classList.remove('paused'), 4000);
         }
+
+        function scrollExecutiveCommittee(direction) {
+            const carousel = document.getElementById('execCommitteeCarousel');
+            const firstCard = carousel.querySelector('.exec-committee-card');
+            const gap = parseFloat(getComputedStyle(document.getElementById('execCommitteeTrack')).columnGap) || 0;
+            const distance = firstCard ? firstCard.getBoundingClientRect().width + gap : carousel.clientWidth;
+            carousel.scrollBy({ left: direction * distance, behavior: 'smooth' });
+        }
+
+        function updateExecutiveCommitteeCarousel() {
+            const carousel = document.getElementById('execCommitteeCarousel');
+            const previous = document.getElementById('execCommitteePrev');
+            const next = document.getElementById('execCommitteeNext');
+            const hasOverflow = carousel.scrollWidth > carousel.clientWidth + 1;
+
+            previous.classList.toggle('hidden', !hasOverflow);
+            next.classList.toggle('hidden', !hasOverflow);
+            previous.disabled = !hasOverflow || carousel.scrollLeft <= 1;
+            next.disabled = !hasOverflow || carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 1;
+        }
+
+        document.getElementById('execCommitteeCarousel').addEventListener('scroll', updateExecutiveCommitteeCarousel, { passive: true });
+        window.addEventListener('resize', updateExecutiveCommitteeCarousel);
 
         async function handleFormSubmit(e) {
             e.preventDefault();
