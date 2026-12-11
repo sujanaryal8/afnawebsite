@@ -35,4 +35,4 @@ The right-hand iframe previews the real page as you edit; **Save** persists your
 
 ## Deploy
 
-See [DEPLOY.md](./DEPLOY.md) for Vercel (Docker, PostgreSQL, and R2) or cPanel deployment instructions.
+See [DEPLOY.md](./DEPLOY.md) for cPanel deployment instructions.
