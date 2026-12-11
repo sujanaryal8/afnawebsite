@@ -2,13 +2,13 @@
 
 namespace App\Support;
 
-use Illuminate\Support\Facades\Storage;
-
 class PublicImageUrl
 {
     public static function baseUrl(): string
     {
-        return rtrim(Storage::disk('public')->url('images'), '/');
+        $publicUrl = (string) config('filesystems.disks.public.url', '/storage');
+
+        return rtrim($publicUrl, '/').'/images';
     }
 
     public static function fromStoredPath(?string $path): string
@@ -18,7 +18,10 @@ class PublicImageUrl
         }
 
         if (str_starts_with($path, '/storage/')) {
-            return Storage::disk('public')->url(substr($path, strlen('/storage/')));
+            $relativePath = substr($path, strlen('/storage/'));
+            $publicUrl = rtrim((string) config('filesystems.disks.public.url', '/storage'), '/');
+
+            return $publicUrl.'/'.$relativePath;
         }
 
         return $path;

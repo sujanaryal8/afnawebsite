@@ -4,19 +4,15 @@ namespace Tests\Unit;
 
 use App\Support\PublicImageUrl;
 use App\Support\R2UploadOptions;
-use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PublicImageUrlTest extends TestCase
 {
     public function test_stored_public_paths_are_resolved_against_the_configured_disk(): void
     {
-        $disk = \Mockery::mock();
-        $disk->shouldReceive('url')
-            ->once()
-            ->with('images/portrait.jpg')
-            ->andReturn('https://images.example.test/images/portrait.jpg');
-        Storage::shouldReceive('disk')->once()->with('public')->andReturn($disk);
+        config([
+            'filesystems.disks.public.url' => 'https://images.example.test',
+        ]);
 
         $this->assertSame(
             'https://images.example.test/images/portrait.jpg',

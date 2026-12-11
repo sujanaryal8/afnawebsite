@@ -178,7 +178,7 @@ class CmsController extends Controller
     public function uploadImage(Request $request): JsonResponse
     {
         $request->validate([
-            'image' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:6144'],
+            'image' => ['required', 'file', 'max:6144'],
         ]);
 
         $file = $request->file('image');

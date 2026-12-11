@@ -292,6 +292,11 @@ class AfnaCmsTest extends TestCase
             'image' => UploadedFile::fake()->create('too-large.png', 6145, 'image/png'),
         ])->assertUnprocessable();
 
+        $this->postJson(route('admin.upload'), [
+            'image' => UploadedFile::fake()->create('not-an-image.jpg', 10, 'image/jpeg'),
+        ])->assertUnprocessable()
+            ->assertJson(['message' => 'Choose a valid JPG, PNG, WEBP or GIF image.']);
+
         $this->assertSame(1, ContactMessage::count());
     }
 
