@@ -1,17 +1,17 @@
 {
   "texts": {
+    "footerPresident": "President’s Message",
+    "footerText": "© 2026 Association of Former Nepali Ambassadors (AFNA). Est. 2078 B.S. All Rights Reserved.",
     "nav0": "Home",
+    "footerNews": "News & Events",
     "nav1": "About Us",
-    "nav2": "Profile of Members",
+    "nav2": "Members",
     "nav3": "News & Events",
     "nav4": "Gallery",
-    "nav5": "Contact Us",
-    "footerText": "© 2026 Association of Former Nepali Ambassadors (AFNA). Est. 2078 B.S. All Rights Reserved.",
-    "footerHome": "Home",
     "footerAbout": "About Us",
-    "footerPresident": "President’s Message",
-    "footerMembers": "Members",
-    "footerNews": "News & Events",
-    "footerGallery": "Gallery"
+    "nav5": "Contact Us",
+    "footerGallery": "Gallery",
+    "footerHome": "Home",
+    "footerMembers": "Members"
   }
 }
