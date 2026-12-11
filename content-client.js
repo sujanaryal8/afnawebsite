@@ -53,6 +53,26 @@
         return `${text.slice(0, end).trimEnd()}…`;
     };
 
+    window.getAfnaGalleryPhotos = function (item) {
+        if (!item || typeof item !== 'object') return [];
+
+        const photos = [];
+        const addPhoto = value => {
+            const photo = typeof value === 'string' ? { image: value } : value;
+            const image = String(photo && photo.image || '').trim();
+            if (!image || photos.some(existing => existing.image === image)) return;
+            photos.push({
+                image,
+                caption: String(photo.caption || '').trim()
+            });
+        };
+
+        addPhoto(item.image);
+        if (Array.isArray(item.photos)) item.photos.forEach(addPhoto);
+
+        return photos;
+    };
+
     try {
         const configuredUrl = String(window.AFNA_BACKEND_URL || '').trim();
         if (configuredUrl) {

@@ -311,13 +311,26 @@ collections:
             minimize_collapsed: true
             summary: '{{fields.title}}'
             fields:
-              - label: Image
+              - label: Cover photo
                 name: image
                 widget: image
                 required: false
                 hint: "Recommended size: 1200 × 800 px (3:2 landscape)."
               - { label: Title, name: title, widget: string }
               - { label: Tag, name: tag, widget: string, required: false }
+              - label: Additional album photos
+                name: photos
+                widget: list
+                collapsed: true
+                minimize_collapsed: true
+                summary: '{{fields.caption}}'
+                hint: "Add one item for each additional photo. Recommended size: 1200 × 800 px (3:2 landscape)."
+                fields:
+                  - label: Photo
+                    name: image
+                    widget: image
+                    hint: "Recommended size: 1200 × 800 px (3:2 landscape)."
+                  - { label: Caption, name: caption, widget: string, required: false }
 
   - name: contact
     label: Contact

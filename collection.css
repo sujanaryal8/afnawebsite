@@ -30,6 +30,11 @@ h1{margin:12px 0 0;color:#061e4a;font-size:clamp(2rem,5vw,3rem)}
 .collection-image{display:block;width:100%;max-height:420px;object-fit:cover;background:#e2e8f0}
 .collection-image-link{display:block;overflow:hidden}
 .collection-bio{margin-top:18px;padding-top:16px;border-top:1px solid #e2e8f0}
+.gallery-album-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;padding:0 22px 22px}
+.gallery-album-photo{min-width:0;margin:0}
+.gallery-album-photo .collection-image-link{border-radius:8px}
+.gallery-album-photo .collection-image{height:180px;max-height:none;object-fit:cover}
+.gallery-album-photo figcaption{padding-top:5px;color:#64748b;font-size:.8rem}
 .collection-bio h3{margin:0 0 8px;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
 .collection-action{display:inline-block;margin-top:8px;font-weight:700;text-decoration:none}
 .collection-action:hover{text-decoration:underline}

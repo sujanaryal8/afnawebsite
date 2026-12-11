@@ -191,11 +191,23 @@
 
     function makeGalleryItem(item) {
         const card = element('article', 'collection-card');
-        addImage(card, item.image, item.title);
         const body = element('div', 'collection-card-body');
         if (item.tag) body.append(element('p', 'collection-tag', item.tag));
         body.append(element('h2', '', item.title || 'AFNA Photo'));
-        card.append(body);
+        const photos = window.getAfnaGalleryPhotos(item);
+        if (photos.length) {
+            body.append(element('p', 'collection-meta', `${photos.length} photo${photos.length === 1 ? '' : 's'}`));
+            const photoGrid = element('div', 'gallery-album-photos');
+            photos.forEach(photo => {
+                const figure = element('figure', 'gallery-album-photo');
+                addImage(figure, photo.image, photo.caption || item.title);
+                if (photo.caption) figure.append(element('figcaption', '', photo.caption));
+                photoGrid.append(figure);
+            });
+            card.append(body, photoGrid);
+        } else {
+            card.append(body);
+        }
         return card;
     }
 

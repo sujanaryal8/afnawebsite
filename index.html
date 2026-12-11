@@ -7,7 +7,7 @@
     <script src="site-config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked@18.4.1/lib/marked.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
-    <script src="content-client.js?v=2"></script>
+    <script src="content-client.js?v=3"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,300&display=swap" rel="stylesheet">
@@ -501,8 +501,11 @@
     <div id="lightboxModal" onclick="handleBackdropClick(event, 'lightboxModal')" class="modal opacity-0 pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm">
         <div class="max-w-4xl w-full relative">
             <button onclick="closeModal('lightboxModal')" aria-label="Close Gallery Preview" class="absolute -top-10 right-0 text-white hover:text-amber-400 text-3xl font-bold">&times;</button>
+            <button id="lightboxPrevious" onclick="changeGalleryPhoto(-1)" aria-label="Previous photo" class="hidden absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-slate-900/70 px-3 py-2 text-white hover:bg-slate-900" type="button"><i class="fa-solid fa-chevron-left"></i></button>
             <img id="lightboxImg" src="" alt="Gallery Preview" class="w-full max-h-[80vh] object-contain rounded-xl shadow-2xl mx-auto">
+            <button id="lightboxNext" onclick="changeGalleryPhoto(1)" aria-label="Next photo" class="hidden absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-slate-900/70 px-3 py-2 text-white hover:bg-slate-900" type="button"><i class="fa-solid fa-chevron-right"></i></button>
             <p id="lightboxCaption" class="text-white text-center text-sm font-medium mt-3"></p>
+            <p id="lightboxCounter" class="text-slate-300 text-center text-xs"></p>
         </div>
     </div>
 
@@ -517,6 +520,7 @@
         let heroInterval = null;
         let heroRotationMs = 5000;
         let popupAuto = true, popupDelay = 350, loadedGallery = [];
+        let currentGalleryIndex = 0, currentGalleryPhotoIndex = 0;
         const AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#cbd5e1"/><circle cx="50" cy="38" r="18" fill="#94a3b8"/><path d="M14 100c4-26 24-36 36-36s32 10 36 36z" fill="#94a3b8"/></svg>');
 
         const loadedFonts = new Set();
@@ -739,14 +743,16 @@
                 const galGrid = document.getElementById('galleryGrid');
                 loadedGallery = data.gallery;
                 galGrid.innerHTML = data.gallery.map((g, gi) => {
-                    const imgPath = normalizeAssetPath(g.image);
+                    const photos = window.getAfnaGalleryPhotos(g);
+                    const imgPath = normalizeAssetPath(photos.length ? photos[0].image : '');
                     return `
-                        <div onclick="openLightbox(loadedGallery[${gi}].image ? normalizeAssetPath(loadedGallery[${gi}].image) : '', loadedGallery[${gi}].title)" class="group relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-white cursor-pointer h-64">
+                        <div onclick="openGalleryAlbum(${gi})" class="group relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-white cursor-pointer h-64">
                             <img src="${imgPath}" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80';" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-afna-dark/90 via-transparent to-transparent opacity-90 flex items-end p-5">
                                 <div class="text-white">
                                     <span class="text-[10px] uppercase tracking-wider text-blue-300 font-bold">${g.tag}</span>
                                     <h4 class="text-sm font-bold mt-0.5">${g.title}</h4>
+                                    ${photos.length > 1 ? `<span class="inline-block mt-2 rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-bold">${photos.length} photos</span>` : ''}
                                 </div>
                             </div>
                         </div>
@@ -1045,10 +1051,37 @@
             initializeSite();
         }
 
-        function openLightbox(imgSrc, caption) {
-            document.getElementById('lightboxImg').src = imgSrc;
+        function renderGalleryLightboxPhoto() {
+            const album = loadedGallery[currentGalleryIndex];
+            const photos = window.getAfnaGalleryPhotos(album);
+            const photo = photos[currentGalleryPhotoIndex];
+            if (!photo) return;
+
+            const caption = [album.title, photo.caption].filter(Boolean).join(' — ');
+            document.getElementById('lightboxImg').src = normalizeAssetPath(photo.image);
             document.getElementById('lightboxCaption').innerText = caption;
+            document.getElementById('lightboxPrevious').classList.toggle('hidden', photos.length < 2);
+            document.getElementById('lightboxNext').classList.toggle('hidden', photos.length < 2);
+            document.getElementById('lightboxCounter').innerText = photos.length > 1
+                ? `${currentGalleryPhotoIndex + 1} / ${photos.length}`
+                : '';
+        }
+
+        function openGalleryAlbum(galleryIndex) {
+            const album = loadedGallery[galleryIndex];
+            if (!window.getAfnaGalleryPhotos(album).length) return;
+
+            currentGalleryIndex = galleryIndex;
+            currentGalleryPhotoIndex = 0;
+            renderGalleryLightboxPhoto();
             openModal('lightboxModal');
+        }
+
+        function changeGalleryPhoto(direction) {
+            const photos = window.getAfnaGalleryPhotos(loadedGallery[currentGalleryIndex]);
+            if (photos.length < 2) return;
+            currentGalleryPhotoIndex = (currentGalleryPhotoIndex + direction + photos.length) % photos.length;
+            renderGalleryLightboxPhoto();
         }
 
         function filterAmbassadors() {
