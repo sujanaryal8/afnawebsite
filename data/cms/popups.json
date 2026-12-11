@@ -1,0 +1,16 @@
+{
+  "popups": [
+    {
+      "enabled": true,
+      "badge": "",
+      "name": "",
+      "title": "",
+      "photo": "",
+      "popup_image": "uploads/20261130041954-a0c1fe.png",
+      "paragraphs": [],
+      "sign_off": ""
+    }
+  ],
+  "popup_auto": true,
+  "popup_delay": 0.5
+}

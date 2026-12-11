@@ -1,0 +1,72 @@
+{
+  "executive_committee": [
+    {
+      "name": "Amb. Dr. Shankar Sharma",
+      "role": "President",
+      "subtitle": "Association of Former Nepali Ambassadors",
+      "photo": "uploads/20261130042143-a93b18.png",
+      "badge_color": "primary",
+      "is_president": true
+    },
+    {
+      "name": "Amb. Lucky Sherpa ",
+      "role": "Vice President",
+      "subtitle": "Association of Former Nepali Ambassadors",
+      "photo": "",
+      "badge_color": "accent",
+      "is_president": false
+    },
+    {
+      "name": "Amb. Chandra Kumar Ghimire ",
+      "role": "Secretary",
+      "subtitle": "Association of Former Nepali Ambassadors",
+      "photo": "",
+      "badge_color": "dark",
+      "is_president": false
+    },
+    {
+      "name": "Amb. Ramesh Prasad Koirala ",
+      "role": "Treasurer",
+      "subtitle": "Association of Former Nepali Ambassadors ",
+      "photo": "",
+      "badge_color": "slate",
+      "is_president": false
+    },
+    {
+      "badge_color": "primary",
+      "is_president": false,
+      "name": "Amb. Dr. Arjun Kumar Karki ",
+      "role": "Member",
+      "subtitle": "Association of Former Nepali Ambassadors "
+    },
+    {
+      "badge_color": "primary",
+      "is_president": false,
+      "name": "Amb. Dr. Biswambher Pyakuryal",
+      "role": "Member",
+      "subtitle": "Association of Former Nepali Ambassadors "
+    },
+    {
+      "badge_color": "primary",
+      "is_president": false,
+      "name": "Amb. Vijay Kant Karna",
+      "role": "Member",
+      "subtitle": "Association of Former Nepali Ambassadors ",
+      "photo": "uploads/amb-vijay-kant-karn.jpg"
+    },
+    {
+      "badge_color": "primary",
+      "is_president": false,
+      "name": "Amb. Bhim Krishna Udas",
+      "role": "Member",
+      "subtitle": "Association of Former Nepali Ambassadors "
+    },
+    {
+      "badge_color": "primary",
+      "is_president": false,
+      "name": "Amb. Yuba Nath Lamsal ",
+      "role": "Member",
+      "subtitle": "Association of Former Nepali Ambassadors "
+    }
+  ]
+}

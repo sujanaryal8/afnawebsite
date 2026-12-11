@@ -1,0 +1,27 @@
+{
+  "theme": {
+    "footerBg": "#020617",
+    "primary": "#0B3B8C",
+    "accent": "#1D63DC",
+    "fontSerif": "Playfair Display",
+    "fontHead": "Playfair Display",
+    "secA": "#FFFFFF",
+    "secB": "#F8FAFC",
+    "fontBody": "Playfair Display",
+    "pageBg": "#F8FAFC",
+    "light": "#EBF3FF",
+    "dark": "#061E4A",
+    "crimson": "#DC143C"
+  },
+  "branding": {
+    "site_title": "AFNA - Association of Former Nepali Ambassadors",
+    "logo": "uploads/afna-logo.png"
+  },
+  "texts": {
+    "sealYear": "2078",
+    "brandAcronym": "AFNA",
+    "brandYearBadge": "Est. 2078",
+    "brandFullName": "Association of Former Nepali Ambassadors",
+    "brandTagline": "Diplomatic Excellence for National Interest"
+  }
+}

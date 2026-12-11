@@ -1,7 +1,19 @@
 (() => {
     const segments = location.pathname.split('/').filter(Boolean);
     const siteBasePath = segments[0] === 'afnawebsite' ? '/afnawebsite/' : '/';
-    const snapshotUrl = `${siteBasePath}data/content.json?v=${Date.now()}`;
+    const cacheKey = Date.now();
+    const snapshotUrl = `${siteBasePath}data/content.json?v=${cacheKey}`;
+    const cmsFragmentUrls = [
+        'identity.json',
+        'navigation.json',
+        'homepage.json',
+        'popups.json',
+        'executive-committee.json',
+        'members.json',
+        'news-events.json',
+        'gallery.json',
+        'contact.json'
+    ].map(filename => `${siteBasePath}data/cms/${filename}?v=${cacheKey}`);
     let backendBaseUrl = '';
 
     try {
@@ -32,16 +44,43 @@
         return response.json();
     }
 
+    function mergeContentFragments(snapshot, fragments) {
+        return fragments.reduce((content, fragment) => {
+            Object.entries(fragment).forEach(([key, value]) => {
+                if (value && typeof value === 'object' && !Array.isArray(value)) {
+                    const existing = content[key];
+                    content[key] = {
+                        ...(existing && typeof existing === 'object' && !Array.isArray(existing) ? existing : {}),
+                        ...value
+                    };
+                } else {
+                    content[key] = value;
+                }
+            });
+
+            return content;
+        }, { ...snapshot });
+    }
+
+    async function fetchPublishedContent() {
+        const [snapshot, ...fragments] = await Promise.all([
+            fetchJson(snapshotUrl),
+            ...cmsFragmentUrls.map(fetchJson)
+        ]);
+
+        return mergeContentFragments(snapshot, fragments);
+    }
+
     window.fetchAfnaContent = async function () {
         if (window.AFNA_EXPORTED_CONTENT) return window.AFNA_EXPORTED_CONTENT;
-        if (!contentApiUrl) return fetchJson(snapshotUrl);
+        if (!contentApiUrl) return fetchPublishedContent();
 
         try {
             return await fetchJson(contentApiUrl);
         } catch (error) {
             console.error('Live CMS content is unavailable; trying the published snapshot.', error);
 
-            return fetchJson(snapshotUrl);
+            return fetchPublishedContent();
         }
     };
 

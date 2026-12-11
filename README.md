@@ -1,6 +1,6 @@
 # AFNA Website and CMS
 
-The public AFNA site is a static GitHub Pages frontend driven by `data/content.json`. This repository also contains an optional Laravel 13 CMS/backend for PHP hosting. GitHub Pages cannot run Laravel or PHP; use the Decap dashboard below for GitHub-hosted content editing. The optional Laravel app requires PHP 8.3 or newer and SQLite/PDO SQLite, GD, Fileinfo, ZIP, OpenSSL, and Mbstring extensions.
+The public AFNA site is a static GitHub Pages frontend driven by `data/content.json` plus section-specific CMS data under `data/cms/`. `content-client.js` merges these files for the site. This repository also contains an optional Laravel 13 CMS/backend for PHP hosting. GitHub Pages cannot run Laravel or PHP; use the Decap dashboard below for GitHub-hosted content editing. The optional Laravel app requires PHP 8.3 or newer and SQLite/PDO SQLite, GD, Fileinfo, ZIP, OpenSSL, and Mbstring extensions.
 
 ## Run the optional Laravel app locally
 
@@ -35,7 +35,7 @@ The right-hand iframe previews the real page as you edit; **Save** persists your
 
 ## Edit the GitHub Pages site
 
-The GitHub Pages frontend reads `data/content.json`; updates committed to the repository are published by GitHub Pages. Open the **CMS Admin** link on the site to use the Decap dashboard. It supports the site's text, colors, logo, hero slides, popups, committee, ambassador profiles, news, gallery, and full-page headings. Uploaded images are committed under `uploads/`. Leave `window.AFNA_BACKEND_URL` blank in `site-config.js` for this GitHub-backed setup.
+The GitHub Pages frontend combines `data/content.json` with the section files in `data/cms/`; updates committed to the repository are published by GitHub Pages. Open the **CMS Admin** link on the site to use the Decap dashboard, where branding, homepage content, popups, committee, profiles, news, gallery, and contact text are edited in separate sections. Uploaded images are committed under `uploads/`. Leave `window.AFNA_BACKEND_URL` blank in `site-config.js` for this GitHub-backed setup.
 
 The dashboard uses [Decap Turbo](https://turbo.decapcms.org/) for GitHub authentication. Its documented free plan is limited to one site and one seat. Follow the [Turbo setup guide](https://decapcms.org/docs/turbo-getting-started/) to connect it:
 

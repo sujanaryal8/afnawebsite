@@ -1,0 +1,25 @@
+{
+  "members": [
+    {
+      "badge": "Envoy",
+      "summary": "Dr. Shankar Prasad Sharma is a distinguished Nepali economist, diplomat and public policy expert with extensive national and international experience. ",
+      "bio": "Dr. Shankar Prasad Sharma is a distinguished Nepali economist, diplomat and public policy expert with extensive national and international experience. He served as Ambassador of Nepal to India (2022–2026) and previously to the United States (2009–2014). He was Vice-Chairman of Nepal’s National Planning Commission (2002–2006), where he contributed to major economic policy and planning reforms. He also served as Senior Economic Advisor to the Ministry of Finance, Professor of Economics at Tribhuvan University, and Senior Economist at the Institute of Southeast Asian Studies, Singapore. He holds a PhD in Economics from the University of Hawaii. ",
+      "name": "Amb. Dr. Shankar Sharma",
+      "short_name": "Amb. Dr. Shankar Sharma",
+      "full_post": "India | 2022-2024",
+      "gradient": "from-afna-primary to-afna-dark",
+      "photo": "uploads/20261130042143-a93b18.png",
+      "sub_line": "President, AFNA",
+      "host_mission": "India",
+      "tag": "Career Diplomat",
+      "host_label": "",
+      "role_line": "Former Ambassador"
+    }
+  ],
+  "texts": {
+    "memBadge": "Diplomatic Directory",
+    "memTitle": "Profile of Former Ambassadors",
+    "profilesPageTitle": "Profile of Former Ambassadors",
+    "profilesPageDescription": "Browse the full AFNA diplomatic directory and member biographies."
+  }
+}

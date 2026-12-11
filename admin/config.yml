@@ -8,17 +8,16 @@ media_folder: uploads
 public_folder: uploads
 
 collections:
-  - name: site
-    label: Website Content
+  - name: identity
+    label: Brand & Theme
     files:
-      - name: content
-        label: Homepage, sections & media
-        file: data/content.json
+      - name: site
+        label: Site identity and appearance
+        file: data/cms/identity.json
         fields:
-          - label: Theme
+          - label: Theme colors and fonts
             name: theme
             widget: object
-            collapsed: true
             fields:
               - { label: Primary, name: primary, widget: color }
               - { label: Accent, name: accent, widget: color }
@@ -32,59 +31,39 @@ collections:
               - { label: Heading font, name: fontHead, widget: string }
               - { label: Body font, name: fontBody, widget: string }
               - { label: Serif font, name: fontSerif, widget: string }
-
           - label: Branding
             name: branding
             widget: object
-            collapsed: true
             fields:
               - { label: Website title, name: site_title, widget: string }
               - { label: Logo, name: logo, widget: image, required: false }
-
-          - label: Website text and headings
+          - label: Brand text
             name: texts
             widget: object
-            collapsed: true
             fields:
               - { label: Seal year, name: sealYear, widget: string, required: false }
               - { label: Short name, name: brandAcronym, widget: string, required: false }
               - { label: Year badge, name: brandYearBadge, widget: string, required: false }
               - { label: Full name, name: brandFullName, widget: string, required: false }
               - { label: Tagline under name, name: brandTagline, widget: string, required: false }
+
+  - name: navigation
+    label: Navigation & Footer
+    files:
+      - name: navigation
+        label: Menu and footer text
+        file: data/cms/navigation.json
+        fields:
+          - label: Menu and footer text
+            name: texts
+            widget: object
+            fields:
               - { label: Home menu label, name: nav0, widget: string, required: false }
               - { label: About menu label, name: nav1, widget: string, required: false }
               - { label: Members menu label, name: nav2, widget: string, required: false }
               - { label: News menu label, name: nav3, widget: string, required: false }
               - { label: Gallery menu label, name: nav4, widget: string, required: false }
               - { label: Contact menu label, name: nav5, widget: string, required: false }
-              - { label: Hero badge, name: heroBadge, widget: string, required: false }
-              - { label: Hero headline, name: heroTagline, widget: text, required: false }
-              - { label: About label, name: aboutBadge, widget: string, required: false }
-              - { label: About heading, name: aboutTitle, widget: string, required: false }
-              - { label: Vision heading, name: aboutVisionTitle, widget: string, required: false }
-              - { label: Vision, name: aboutVision, widget: text, required: false }
-              - { label: Mission heading, name: aboutMissionTitle, widget: string, required: false }
-              - { label: Mission, name: aboutMission, widget: text, required: false }
-              - { label: Objectives heading, name: aboutObjTitle, widget: string, required: false }
-              - { label: Committee label, name: execKicker, widget: string, required: false }
-              - { label: Committee heading, name: execTitle, widget: string, required: false }
-              - { label: Committee description, name: execSub, widget: text, required: false }
-              - { label: Members label, name: memBadge, widget: string, required: false }
-              - { label: Members heading, name: memTitle, widget: string, required: false }
-              - { label: News label, name: newsBadge, widget: string, required: false }
-              - { label: News heading, name: newsTitle, widget: string, required: false }
-              - { label: Gallery label, name: galBadge, widget: string, required: false }
-              - { label: Gallery heading, name: galTitle, widget: string, required: false }
-              - { label: Contact label, name: contactBadge, widget: string, required: false }
-              - { label: Contact heading, name: contactTitle, widget: string, required: false }
-              - { label: Contact introduction, name: contactIntro, widget: text, required: false }
-              - { label: Address label, name: contactAddrLabel, widget: string, required: false }
-              - { label: Address, name: contactAddress, widget: text, required: false }
-              - { label: Email label, name: contactEmailLabel, widget: string, required: false }
-              - { label: Email address, name: contactEmail, widget: string, required: false }
-              - { label: Phone label, name: contactPhoneLabel, widget: string, required: false }
-              - { label: Phone, name: contactPhone, widget: string, required: false }
-              - { label: Contact form heading, name: formTitle, widget: string, required: false }
               - { label: Footer copyright, name: footerText, widget: text, required: false }
               - { label: Footer home label, name: footerHome, widget: string, required: false }
               - { label: Footer about label, name: footerAbout, widget: string, required: false }
@@ -92,17 +71,17 @@ collections:
               - { label: Footer members label, name: footerMembers, widget: string, required: false }
               - { label: Footer news label, name: footerNews, widget: string, required: false }
               - { label: Footer gallery label, name: footerGallery, widget: string, required: false }
-              - { label: Full profiles page title, name: profilesPageTitle, widget: string, required: false }
-              - { label: Full profiles page introduction, name: profilesPageDescription, widget: text, required: false }
-              - { label: Full news page title, name: newsPageTitle, widget: string, required: false }
-              - { label: Full news page introduction, name: newsPageDescription, widget: text, required: false }
-              - { label: Full gallery page title, name: galleryPageTitle, widget: string, required: false }
-              - { label: Full gallery page introduction, name: galleryPageDescription, widget: text, required: false }
 
+  - name: homepage
+    label: Homepage & About
+    files:
+      - name: homepage
+        label: Homepage content
+        file: data/cms/homepage.json
+        fields:
           - label: Hero slides
             name: hero
             widget: object
-            collapsed: true
             fields:
               - label: Photos
                 name: photos
@@ -115,7 +94,6 @@ collections:
                   - { label: Caption, name: caption, widget: string, required: false }
               - { label: Rotation seconds, name: rotation_seconds, widget: number, value_type: int, min: 1 }
               - { label: Overlay opacity, name: overlay, widget: number, value_type: int, min: 0, max: 100 }
-
           - label: Objectives
             name: objectives
             widget: list
@@ -124,8 +102,31 @@ collections:
             summary: '{{fields.text}}'
             fields:
               - { label: Objective, name: text, widget: text }
+          - label: Homepage and About text
+            name: texts
+            widget: object
+            fields:
+              - { label: Hero badge, name: heroBadge, widget: string, required: false }
+              - { label: Hero headline, name: heroTagline, widget: text, required: false }
+              - { label: About label, name: aboutBadge, widget: string, required: false }
+              - { label: About heading, name: aboutTitle, widget: string, required: false }
+              - { label: Vision heading, name: aboutVisionTitle, widget: string, required: false }
+              - { label: Vision, name: aboutVision, widget: text, required: false }
+              - { label: Mission heading, name: aboutMissionTitle, widget: string, required: false }
+              - { label: Mission, name: aboutMission, widget: text, required: false }
+              - { label: Objectives heading, name: aboutObjTitle, widget: string, required: false }
+              - { label: Committee label, name: execKicker, widget: string, required: false }
+              - { label: Committee heading, name: execTitle, widget: string, required: false }
+              - { label: Committee description, name: execSub, widget: text, required: false }
 
-          - label: Popups
+  - name: popups
+    label: Popups
+    files:
+      - name: popups
+        label: Homepage popups
+        file: data/cms/popups.json
+        fields:
+          - label: Popup notices
             name: popups
             widget: list
             collapsed: true
@@ -141,12 +142,21 @@ collections:
               - label: Paragraphs
                 name: paragraphs
                 widget: list
+                collapsed: true
+                minimize_collapsed: true
                 field: { label: Paragraph, name: paragraph, widget: text }
               - { label: Sign-off, name: sign_off, widget: string, required: false }
           - { label: Open popup automatically, name: popup_auto, widget: boolean, default: true }
           - { label: Popup delay seconds, name: popup_delay, widget: number, value_type: float, min: 0 }
 
-          - label: Executive committee
+  - name: executive-committee
+    label: Executive Committee
+    files:
+      - name: committee
+        label: Committee members
+        file: data/cms/executive-committee.json
+        fields:
+          - label: Committee members
             name: executive_committee
             widget: list
             collapsed: true
@@ -164,7 +174,22 @@ collections:
                 default: primary
               - { label: President, name: is_president, widget: boolean, default: false }
 
-          - label: Former ambassadors
+  - name: members
+    label: Former Ambassadors
+    files:
+      - name: members
+        label: Ambassador profiles
+        file: data/cms/members.json
+        fields:
+          - label: Profiles page text
+            name: texts
+            widget: object
+            fields:
+              - { label: Members label, name: memBadge, widget: string, required: false }
+              - { label: Members heading, name: memTitle, widget: string, required: false }
+              - { label: Full profiles page title, name: profilesPageTitle, widget: string, required: false }
+              - { label: Full profiles page introduction, name: profilesPageDescription, widget: text, required: false }
+          - label: Ambassador profiles
             name: members
             widget: list
             collapsed: true
@@ -192,6 +217,21 @@ collections:
                   - { label: Dark to grey, value: 'from-afna-dark to-slate-700' }
                   - { label: Red to dark, value: 'from-afna-crimson to-afna-dark' }
 
+  - name: news
+    label: News & Events
+    files:
+      - name: news
+        label: News and events
+        file: data/cms/news-events.json
+        fields:
+          - label: News page text
+            name: texts
+            widget: object
+            fields:
+              - { label: News label, name: newsBadge, widget: string, required: false }
+              - { label: News heading, name: newsTitle, widget: string, required: false }
+              - { label: Full news page title, name: newsPageTitle, widget: string, required: false }
+              - { label: Full news page introduction, name: newsPageDescription, widget: text, required: false }
           - label: News and events
             name: news_events
             widget: list
@@ -214,7 +254,22 @@ collections:
                 default: primary
               - { label: Open link in a new tab, name: external, widget: boolean, default: false }
 
-          - label: Gallery
+  - name: gallery
+    label: Gallery
+    files:
+      - name: gallery
+        label: Gallery items
+        file: data/cms/gallery.json
+        fields:
+          - label: Gallery page text
+            name: texts
+            widget: object
+            fields:
+              - { label: Gallery label, name: galBadge, widget: string, required: false }
+              - { label: Gallery heading, name: galTitle, widget: string, required: false }
+              - { label: Full gallery page title, name: galleryPageTitle, widget: string, required: false }
+              - { label: Full gallery page introduction, name: galleryPageDescription, widget: text, required: false }
+          - label: Gallery items
             name: gallery
             widget: list
             collapsed: true
@@ -224,3 +279,25 @@ collections:
               - { label: Image, name: image, widget: image, required: false }
               - { label: Title, name: title, widget: string }
               - { label: Tag, name: tag, widget: string, required: false }
+
+  - name: contact
+    label: Contact
+    files:
+      - name: contact
+        label: Contact section text
+        file: data/cms/contact.json
+        fields:
+          - label: Contact and form text
+            name: texts
+            widget: object
+            fields:
+              - { label: Contact label, name: contactBadge, widget: string, required: false }
+              - { label: Contact heading, name: contactTitle, widget: string, required: false }
+              - { label: Contact introduction, name: contactIntro, widget: text, required: false }
+              - { label: Address label, name: contactAddrLabel, widget: string, required: false }
+              - { label: Address, name: contactAddress, widget: text, required: false }
+              - { label: Email label, name: contactEmailLabel, widget: string, required: false }
+              - { label: Email address, name: contactEmail, widget: string, required: false }
+              - { label: Phone label, name: contactPhoneLabel, widget: string, required: false }
+              - { label: Phone, name: contactPhone, widget: string, required: false }
+              - { label: Contact form heading, name: formTitle, widget: string, required: false }
