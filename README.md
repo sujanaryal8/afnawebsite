@@ -35,4 +35,6 @@ The right-hand iframe previews the real page as you edit; **Save** persists your
 
 ## Deploy
 
+GitHub Pages menu destinations use clean paths such as `/afnawebsite/gallery/`. Keep the route folders and `route-loader.js` alongside `index.html` when publishing; they load the shared homepage and scroll to the selected section.
+
 See [DEPLOY.md](./DEPLOY.md) for cPanel deployment instructions.

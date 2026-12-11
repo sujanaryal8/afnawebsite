@@ -20,6 +20,7 @@
     
     <style>
         html { scroll-behavior: smooth; }
+        section { scroll-margin-top: 6rem; }
         :root{--c-primary:11 59 140;--c-dark:6 30 74;--c-light:235 243 255;--c-accent:29 99 220;--c-crimson:220 20 60;
           --page-bg:#f8fafc;--sec-a:#ffffff;--sec-b:#f8fafc;--footer-bg:#020617;
           --font-head:"Plus Jakarta Sans",sans-serif;--font-body:"Plus Jakarta Sans",sans-serif;--font-serif:Merriweather,serif}
@@ -66,7 +67,7 @@
             <div class="flex justify-between items-center h-20 sm:h-24">
                 
                 <!-- Official AFNA Seal Logo + Title -->
-                <a href="#hero" class="flex items-center space-x-3 sm:space-x-4 group">
+                <a href="home/" data-route-target="home" class="flex items-center space-x-3 sm:space-x-4 group">
                     <div id="brandLogoContainer" class="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
                         <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="100" cy="100" r="95" fill="#ffffff" stroke="#1E3A8A" stroke-width="3"/>
@@ -101,12 +102,12 @@
 
                 <!-- Desktop Navigation Menu -->
                 <nav class="hidden lg:flex items-center space-x-7">
-                    <a href="#hero" class="nav-link py-2 text-sm font-semibold text-slate-700 hover:text-afna-primary transition active" data-cms="nav0" data-label="Menu: Home" data-group="1. Header & Menu">Home</a>
-                    <a href="#about" class="nav-link py-2 text-sm font-semibold text-slate-700 hover:text-afna-primary transition" data-cms="nav1" data-label="Menu: About Us" data-group="1. Header & Menu">About Us</a>
-                    <a href="#members" class="nav-link py-2 text-sm font-semibold text-slate-700 hover:text-afna-primary transition" data-cms="nav2" data-label="Menu: Profile of Members" data-group="1. Header & Menu">Profile of Members</a>
-                    <a href="#news-events" class="nav-link py-2 text-sm font-semibold text-slate-700 hover:text-afna-primary transition" data-cms="nav3" data-label="Menu: News & Events" data-group="1. Header & Menu">News & Events</a>
-                    <a href="#gallery" class="nav-link py-2 text-sm font-semibold text-slate-700 hover:text-afna-primary transition" data-cms="nav4" data-label="Menu: Gallery" data-group="1. Header & Menu">Gallery</a>
-                    <a href="#contact" class="nav-link py-2 text-sm font-semibold text-slate-700 hover:text-afna-primary transition" data-cms="nav5" data-label="Menu: Contact Us" data-group="1. Header & Menu">Contact Us</a>
+                    <a href="home/" data-route-target="home" class="nav-link py-2 text-sm font-semibold text-slate-700 hover:text-afna-primary transition active" data-cms="nav0" data-label="Menu: Home" data-group="1. Header & Menu">Home</a>
+                    <a href="about-us/" data-route-target="about-us" class="nav-link py-2 text-sm font-semibold text-slate-700 hover:text-afna-primary transition" data-cms="nav1" data-label="Menu: About Us" data-group="1. Header & Menu">About Us</a>
+                    <a href="profile-of-members/" data-route-target="profile-of-members" class="nav-link py-2 text-sm font-semibold text-slate-700 hover:text-afna-primary transition" data-cms="nav2" data-label="Menu: Profile of Members" data-group="1. Header & Menu">Profile of Members</a>
+                    <a href="news-events/" data-route-target="news-events" class="nav-link py-2 text-sm font-semibold text-slate-700 hover:text-afna-primary transition" data-cms="nav3" data-label="Menu: News & Events" data-group="1. Header & Menu">News & Events</a>
+                    <a href="gallery/" data-route-target="gallery" class="nav-link py-2 text-sm font-semibold text-slate-700 hover:text-afna-primary transition" data-cms="nav4" data-label="Menu: Gallery" data-group="1. Header & Menu">Gallery</a>
+                    <a href="contact-us/" data-route-target="contact-us" class="nav-link py-2 text-sm font-semibold text-slate-700 hover:text-afna-primary transition" data-cms="nav5" data-label="Menu: Contact Us" data-group="1. Header & Menu">Contact Us</a>
                 </nav>
 
                 <!-- Mobile Hamburger Button -->
@@ -118,12 +119,12 @@
 
         <!-- Mobile Menu Dropdown -->
         <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-blue-100 px-4 pt-2 pb-4 space-y-2">
-            <a href="#hero" class="mobile-nav-link block py-2 text-base font-semibold text-slate-800 hover:text-afna-primary">Home</a>
-            <a href="#about" class="mobile-nav-link block py-2 text-base font-semibold text-slate-800 hover:text-afna-primary">About Us</a>
-            <a href="#members" class="mobile-nav-link block py-2 text-base font-semibold text-slate-800 hover:text-afna-primary">Profile of Members</a>
-            <a href="#news-events" class="mobile-nav-link block py-2 text-base font-semibold text-slate-800 hover:text-afna-primary">News & Events</a>
-            <a href="#gallery" class="mobile-nav-link block py-2 text-base font-semibold text-slate-800 hover:text-afna-primary">Gallery</a>
-            <a href="#contact" class="mobile-nav-link block py-2 text-base font-semibold text-slate-800 hover:text-afna-primary">Contact Us</a>
+            <a href="home/" data-route-target="home" class="mobile-nav-link block py-2 text-base font-semibold text-slate-800 hover:text-afna-primary">Home</a>
+            <a href="about-us/" data-route-target="about-us" class="mobile-nav-link block py-2 text-base font-semibold text-slate-800 hover:text-afna-primary">About Us</a>
+            <a href="profile-of-members/" data-route-target="profile-of-members" class="mobile-nav-link block py-2 text-base font-semibold text-slate-800 hover:text-afna-primary">Profile of Members</a>
+            <a href="news-events/" data-route-target="news-events" class="mobile-nav-link block py-2 text-base font-semibold text-slate-800 hover:text-afna-primary">News & Events</a>
+            <a href="gallery/" data-route-target="gallery" class="mobile-nav-link block py-2 text-base font-semibold text-slate-800 hover:text-afna-primary">Gallery</a>
+            <a href="contact-us/" data-route-target="contact-us" class="mobile-nav-link block py-2 text-base font-semibold text-slate-800 hover:text-afna-primary">Contact Us</a>
         </div>
     </header>
 
@@ -357,12 +358,12 @@
                 <p data-cms="footerText" data-label="Footer copyright" data-group="5. Contact & Footer">&copy; 2026 Association of Former Nepali Ambassadors (AFNA). Est. 2078 B.S. All Rights Reserved.</p>
             </div>
             <div class="flex flex-wrap justify-center items-center space-x-5">
-                <a href="#hero" class="hover:text-white" data-cms="footerHome" data-label="Footer: Home" data-group="5. Contact & Footer">Home</a>
-                <a href="#about" class="hover:text-white" data-cms="footerAbout" data-label="Footer: About Us" data-group="5. Contact & Footer">About Us</a>
+                <a href="home/" data-route-target="home" class="hover:text-white" data-cms="footerHome" data-label="Footer: Home" data-group="5. Contact & Footer">Home</a>
+                <a href="about-us/" data-route-target="about-us" class="hover:text-white" data-cms="footerAbout" data-label="Footer: About Us" data-group="5. Contact & Footer">About Us</a>
                 <button onclick="openWelcomePopup(0)" class="hover:text-white cursor-pointer" data-cms="footerPresident" data-label="Footer: President’s Message" data-group="5. Contact & Footer">President’s Message</button>
-                <a href="#members" class="hover:text-white" data-cms="footerMembers" data-label="Footer: Members" data-group="5. Contact & Footer">Members</a>
-                <a href="#news-events" class="hover:text-white" data-cms="footerNews" data-label="Footer: News & Events" data-group="5. Contact & Footer">News & Events</a>
-                <a href="#gallery" class="hover:text-white" data-cms="footerGallery" data-label="Footer: Gallery" data-group="5. Contact & Footer">Gallery</a>
+                <a href="profile-of-members/" data-route-target="profile-of-members" class="hover:text-white" data-cms="footerMembers" data-label="Footer: Members" data-group="5. Contact & Footer">Members</a>
+                <a href="news-events/" data-route-target="news-events" class="hover:text-white" data-cms="footerNews" data-label="Footer: News & Events" data-group="5. Contact & Footer">News & Events</a>
+                <a href="gallery/" data-route-target="gallery" class="hover:text-white" data-cms="footerGallery" data-label="Footer: Gallery" data-group="5. Contact & Footer">Gallery</a>
                 <a id="cmsAdminLink" href="/admin" class="text-blue-400 hover:text-blue-300 font-semibold"><i class="fa-solid fa-lock me-1"></i>CMS Admin</a>
             </div>
         </div>
@@ -884,30 +885,75 @@
             }
         });
 
-        window.addEventListener('DOMContentLoaded', async () => {
+        const routeSections = {
+            home: 'hero',
+            'about-us': 'about',
+            'profile-of-members': 'members',
+            'news-events': 'news-events',
+            gallery: 'gallery',
+            'contact-us': 'contact'
+        };
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function routeFromPath() {
+            const segments = location.pathname.split('/').filter(Boolean);
+            const routeIndex = segments[0] === 'afnawebsite' ? 1 : 0;
+            const route = segments[routeIndex] || 'home';
+
+            return routeSections[route] ? route : 'home';
+        }
+
+        function showRoute(route, behavior = 'smooth') {
+            const section = document.getElementById(routeSections[route] || routeSections.home);
+            if (!section) return;
+
+            section.scrollIntoView({ behavior, block: 'start' });
+            setActiveRoute(route);
+        }
+
+        function setActiveRoute(route) {
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.routeTarget === route);
+            });
+        }
+
+        document.querySelectorAll('a[data-route-target]').forEach(link => {
+            link.addEventListener('click', event => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+                event.preventDefault();
+                const route = link.dataset.routeTarget;
+                history.pushState({ route }, '', link.href);
+                showRoute(route);
+            });
+        });
+
+        window.addEventListener('popstate', () => showRoute(routeFromPath(), 'instant'));
+
+        const sectionRoutes = Object.fromEntries(
+            Object.entries(routeSections).map(([route, section]) => [section, route]),
+        );
+        window.addEventListener('scroll', () => {
+            let currentSection = 'hero';
+            document.querySelectorAll('section').forEach(section => {
+                if (pageYOffset >= section.offsetTop - 120) currentSection = section.id;
+            });
+            setActiveRoute(sectionRoutes[currentSection] || 'home');
+        });
+
+        async function initializeSite() {
             await loadSiteContent();
+            showRoute(routeFromPath(), 'instant');
             if (!new URLSearchParams(location.search).has('preview') && popupAuto) {
                 setTimeout(() => openWelcomePopup(0), popupDelay);
             }
-        });
+        }
 
-        // Active Navigation Highlighting
-        const sections = document.querySelectorAll("section");
-        const navLinks = document.querySelectorAll(".nav-link");
-        window.addEventListener("scroll", () => {
-            let current = "";
-            sections.forEach(section => {
-                if (pageYOffset >= section.offsetTop - 120) {
-                    current = section.getAttribute("id");
-                }
-            });
-            navLinks.forEach(link => {
-                link.classList.remove("active");
-                if (link.getAttribute("href") === "#" + current) {
-                    link.classList.add("active");
-                }
-            });
-        });
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', initializeSite, { once: true });
+        } else {
+            initializeSite();
+        }
 
         function openLightbox(imgSrc, caption) {
             document.getElementById('lightboxImg').src = imgSrc;
