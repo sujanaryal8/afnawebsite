@@ -1,9 +1,18 @@
 {
-  "news_events": [],
   "texts": {
     "newsBadge": "Diplomatic Updates",
     "newsTitle": "Official News & AFNA Events",
     "newsPageTitle": "Official News & AFNA Events",
     "newsPageDescription": "Read AFNA announcements, news, statements, and event details."
-  }
+  },
+  "news_events": [
+    {
+      "header_style": "primary",
+      "external": false,
+      "category": "Notice",
+      "title": "Notice for the Submission of Journal Articles",
+      "photo": "uploads/elegant-wedding-welcome-poster-1-.png",
+      "description": "The articles may focus on any of the following key dimensions within the primary theme but not limited to:\n•\tPolitical and Diplomatic Dynamics\n•\tEconomic Diplomacy \n•\tBilateral Relations (especially prospects)\n•\tInternational Migration and Labor\n•\tEvolving Global and Regional Order\n•\tClimate Change, Environmental Security and Disaster Diplomacy\n•\tPeace and National Security\n•\tMultilateralism and Sustainable Development\n \nGiven your recognized expertise in the respective areas, we cordially invite you to contribute a well-researched, original and scholarly paper to this publication.\n \nSubmission Guidelines:\n1.      Article Length: 3,000 – 4,000 words\n2.      Submission Deadline: First week of February, 2027\n3.      Submission Email: Please submit your soft copy (MS Word format) to AFNA.diplomats@gmail.com          or the email of one of the editors \n4.      Ambassadors Chandra Kumar Ghimire, Yub Nath Lamsal, and Dr Purna Nepali\n5.      Structural Format:\n·         Title Page (Title, Author Name, Institutional Affiliation, Short Bio, & Contact Details)\n·         Abstract (150–250 words with 4–6 Keywords)\n·         Introduction\n·         Methodology\n·         Literature Review/Analysis\n·         Discussion/Recommendation\n·         Conclusion\n·         References (APA 7th Edition style)\n·         In-text Citation (APA 7th Edition style)\n \nAuthors are solely responsible for ensuring originality and avoiding any plagiarism issues. We request that the authors strictly adhere to the submission guidelines. The AFNA Editorial Board reserves the right to accept, request revisions for, or reject the submitted papers.\n\nWe look forward to receiving your valuable scholarly contribution."
+    }
+  ]
 }
