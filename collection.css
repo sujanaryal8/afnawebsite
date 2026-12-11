@@ -22,4 +22,31 @@ h1{margin:12px 0 0;color:#061e4a;font-size:clamp(2rem,5vw,3rem)}
 .collection-action{display:inline-block;margin-top:8px;font-weight:700;text-decoration:none}
 .collection-action:hover{text-decoration:underline}
 .collection-empty,.collection-error{padding:24px;border-radius:12px;background:#fff;color:#64748b;text-align:center}
+.profile-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.profile-card{overflow:hidden;border:1px solid #e2e8f0;border-radius:18px;background:#fff;box-shadow:0 3px 10px #0f172a0b;transition:transform .2s ease,box-shadow .2s ease}
+.profile-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0f172a18}
+.profile-card-visual{position:relative;aspect-ratio:1;background:#dbeafe;isolation:isolate}
+.profile-card-image,.profile-dialog-image{display:block;width:100%;height:100%;object-fit:cover}
+.profile-card-placeholder{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(145deg,#1d63dc,#061e4a);color:#fff;font-size:2rem;font-weight:800;letter-spacing:.1em}
+.profile-card-overlay{position:absolute;inset:auto 0 0;display:grid;gap:5px;padding:46px 16px 15px;background:linear-gradient(transparent,#061e4ae8);color:#fff}
+.profile-card-mission{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.profile-card-name{font-family:"Merriweather",Georgia,serif;font-size:1.05rem;font-weight:700;line-height:1.3}
+.profile-card-footer{display:flex;min-height:74px;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px}
+.profile-card-subtitle{display:-webkit-box;overflow:hidden;margin:0;color:#64748b;font-size:.74rem;line-height:1.4;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.profile-card-action{flex-shrink:0;border:0;background:transparent;color:#0b3b8c;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.profile-card-action:hover{text-decoration:underline}
+.profile-dialog{position:relative;width:min(920px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:20px;background:#fff;color:#1e293b;box-shadow:0 24px 80px #02061755}
+.profile-dialog::backdrop{background:#020617a6;backdrop-filter:blur(3px)}
+.profile-dialog-close{position:absolute;top:12px;right:12px;z-index:2;display:grid;width:40px;height:40px;place-items:center;border:1px solid #e2e8f0;border-radius:50%;background:#fff;color:#0f172a;font-size:1.35rem;cursor:pointer}
+.profile-dialog-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);max-height:calc(100dvh - 32px)}
+.profile-dialog-portrait{min-height:360px;background:#dbeafe}
+.profile-dialog-body{overflow-y:auto;padding:36px 34px}
+.profile-dialog-name{margin:8px 0;color:#061e4a;font-size:clamp(1.5rem,3vw,2rem)}
+.profile-dialog-summary{color:#334155;white-space:pre-line}
+.profile-dialog-bio{margin-top:22px;padding-top:18px;border-top:1px solid #e2e8f0}
+.profile-dialog-bio h3{margin:0 0 10px;color:#0b3b8c;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.profile-dialog-bio p{margin:0;color:#475569;line-height:1.75;white-space:pre-line}
+@media(max-width:1000px){.profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.profile-card-footer{align-items:flex-start;flex-direction:column;justify-content:center;gap:6px;min-height:82px;padding:12px}.profile-dialog-layout{grid-template-columns:1fr;overflow-y:auto}.profile-dialog-portrait{min-height:0;height:min(38vh,280px)}.profile-dialog-body{overflow:visible;padding:22px}}
+@media(max-width:360px){.profile-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.collection-shell{width:min(100% - 24px,1200px);padding-top:20px}.collection-grid{gap:16px}.collection-card-body{padding:18px}}

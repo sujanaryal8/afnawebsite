@@ -30,6 +30,8 @@
     const heading = document.getElementById('collectionTitle');
     const description = document.getElementById('collectionDescription');
     const grid = document.getElementById('collectionGrid');
+    const profileDialog = document.getElementById('profileDialog');
+    const profileDialogContent = document.getElementById('profileDialogContent');
 
     if (!page || !heading || !description || !grid) {
         console.error('Collection page is missing its required configuration.');
@@ -73,22 +75,88 @@
     }
 
     function makeMember(item) {
-        const card = element('article', 'collection-card');
-        addImage(card, item.photo, item.name);
-        const body = element('div', 'collection-card-body');
-        if (item.host_mission) body.append(element('p', 'collection-meta', `${item.host_label || 'Host Mission'} · ${item.host_mission}`));
-        body.append(element('h2', '', item.name || 'AFNA Member'));
+        const name = item.name || item.short_name || 'AFNA Member';
+        const card = element('article', 'profile-card');
+        const visual = element('div', 'profile-card-visual');
+        const src = assetUrl(item.photo);
+
+        if (src) {
+            const image = element('img', 'profile-card-image');
+            image.src = src;
+            image.alt = name;
+            image.loading = 'lazy';
+            image.addEventListener('error', () => {
+                image.replaceWith(element('div', 'profile-card-placeholder', 'AFNA'));
+            }, { once: true });
+            visual.append(image);
+        } else {
+            visual.append(element('div', 'profile-card-placeholder', 'AFNA'));
+        }
+
+        const overlay = element('div', 'profile-card-overlay');
+        overlay.append(
+            element('span', 'profile-card-mission', item.host_mission || item.host_label || 'Former Ambassador'),
+            element('span', 'profile-card-name', item.short_name || name),
+        );
+        visual.append(overlay);
+        card.append(visual);
+
+        const footer = element('div', 'profile-card-footer');
+        const subtitle = [item.full_post, item.role_line].filter(Boolean).join(' · ');
+        if (subtitle) footer.append(element('p', 'profile-card-subtitle', subtitle));
+        const button = element('button', 'profile-card-action', 'View full profile');
+        button.type = 'button';
+        button.addEventListener('click', () => openMemberProfile(item));
+        footer.append(button);
+        card.append(footer);
+
+        return card;
+    }
+
+    function openMemberProfile(item) {
+        if (!profileDialog || !profileDialogContent) {
+            console.error('Profile details dialog is missing from the collection page.');
+            return;
+        }
+
+        const layout = element('div', 'profile-dialog-layout');
+        const portrait = element('div', 'profile-dialog-portrait');
+        const src = assetUrl(item.photo);
+        if (src) {
+            const image = element('img', 'profile-dialog-image');
+            image.src = src;
+            image.alt = item.name || item.short_name || 'AFNA member';
+            image.addEventListener('error', () => {
+                image.replaceWith(element('div', 'profile-card-placeholder', 'AFNA'));
+            }, { once: true });
+            portrait.append(image);
+        } else {
+            portrait.append(element('div', 'profile-card-placeholder', 'AFNA'));
+        }
+
+        const body = element('div', 'profile-dialog-body');
+        if (item.host_mission) {
+            body.append(element('p', 'collection-meta', `${item.host_label || 'Host Mission'} · ${item.host_mission}`));
+        }
+        const title = element('h2', 'profile-dialog-name', item.name || item.short_name || 'AFNA Member');
+        title.id = 'profileDialogTitle';
+        body.append(title);
         if (item.full_post) body.append(element('p', 'collection-meta', item.full_post));
         const role = [item.role_line, item.sub_line].filter(Boolean).join(' · ');
         if (role) body.append(element('p', 'collection-meta', role));
-        if (item.summary) body.append(element('p', '', item.summary));
-        const bio = item.bio || item.summary || 'Full biography not added yet.';
-        const bioSection = element('section', 'collection-bio');
-        bioSection.append(element('h3', '', 'Diplomatic Biography'), element('p', '', bio));
+        if (item.summary) body.append(element('p', 'profile-dialog-summary', item.summary));
+
+        const bioSection = element('section', 'profile-dialog-bio');
+        bioSection.append(
+            element('h3', '', 'Diplomatic Biography'),
+            element('p', '', item.bio || item.summary || 'Full biography not added yet.'),
+        );
         body.append(bioSection);
         if (item.tag) body.append(element('p', 'collection-tag', item.tag));
-        card.append(body);
-        return card;
+
+        layout.append(portrait, body);
+        profileDialogContent.replaceChildren(layout);
+        profileDialog.showModal();
     }
 
     function makeNews(item) {
@@ -131,6 +199,7 @@
             const texts = data.texts || {};
             heading.textContent = texts[`${page.textPrefix}Title`] || page.title;
             description.textContent = texts[`${page.textPrefix}Description`] || page.description;
+            if (type === 'members') grid.classList.add('profile-grid');
             const items = (Array.isArray(data[page.key]) ? data[page.key] : []).filter(item => {
                 if (type === 'members') return Boolean(String(item.name || item.short_name || '').trim());
                 if (type === 'news') return Boolean(String(item.title || item.description || '').trim());
