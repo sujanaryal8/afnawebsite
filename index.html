@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AFNA - Association of Former Nepali Ambassadors</title>
+    <script src="site-config.js"></script>
+    <script src="content-client.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,300&display=swap" rel="stylesheet">
@@ -524,12 +526,9 @@
                 return;
             }
             try {
-                const res = await fetch('data/content.json?v=' + Date.now());
-                if (!res.ok) throw new Error('Failed to load CMS JSON');
-                const data = await res.json();
-                renderSite(data);
+                renderSite(await window.fetchAfnaContent());
             } catch (err) {
-                console.info('Website content file is unavailable; using the default page content.', err);
+                console.error('Website content could not be loaded.', err);
             }
         }
 
@@ -962,6 +961,7 @@
         });
 
         async function initializeSite() {
+            window.configureAfnaCmsLink();
             await loadSiteContent();
             showRoute(selectedRoute, 'instant');
             if (!new URLSearchParams(location.search).has('preview') && popupAuto) {

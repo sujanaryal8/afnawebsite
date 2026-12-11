@@ -49,6 +49,7 @@ APP_ENV=production
 APP_KEY=base64:USE_A_UNIQUE_KEY
 APP_DEBUG=false
 APP_URL=https://www.example.com
+AFNA_GITHUB_PAGES_ORIGIN=https://sujanaryal8.github.io
 
 DB_CONNECTION=sqlite
 DB_DATABASE=/home/CPANEL_USER/afna/database/database.sqlite
@@ -61,6 +62,8 @@ MAIL_MAILER=log
 ```
 
 Generate a unique production `APP_KEY` locally with `php artisan key:generate --show`; keep it private and use it only for this site. Set `APP_URL` to the canonical HTTPS URL. Set the file and directory permissions so PHP can write to `database/database.sqlite`, `storage/`, and `bootstrap/cache/` (commonly 664 for files and 775 for directories, subject to the host's guidance).
+
+The public content endpoint at `/api/site-content` allows browser reads only from the configured GitHub Pages origin and returns public CMS content with absolute image URLs. After deployment, set `window.AFNA_BACKEND_URL` in the GitHub Pages `site-config.js` file to this Laravel base URL, then publish the static site. The CMS login remains on the PHP host at `/admin/login`.
 
 SQLite avoids needing a database server. For a no-SSH initial setup, upload the seeded local `database/database.sqlite` to the path in `DB_DATABASE`, plus `storage/app/public/`. That database contains the admin account and your current content. Alternatively, once the site has a migrated database, use **Account & Backup → Restore backup** to restore a ZIP downloaded from the local CMS.
 
@@ -86,7 +89,7 @@ The script creates `public/storage` pointing to `storage/app/public` and deletes
 
 ## 5. Final checks
 
-- Visit `/` and `/admin/login`; sign in with the admin account from the uploaded database and confirm uploaded photos load.
+- Visit `/`, `/admin/login`, and `/api/site-content`; sign in with the admin account from the uploaded database and confirm uploaded photos load.
 - Change the admin login email and password if they were not already changed locally.
 - Confirm `APP_DEBUG=false`, HTTPS `APP_URL`, and private `.env` placement.
 - If SSH is available, run `php artisan config:cache` after the environment is final. Clear/rebuild that cache whenever `.env` changes.

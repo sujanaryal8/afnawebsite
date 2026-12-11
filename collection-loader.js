@@ -6,18 +6,21 @@
     const pages = {
         members: {
             key: 'members',
+            textPrefix: 'profilesPage',
             title: 'Profile of Former Ambassadors',
             description: 'Browse the full AFNA diplomatic directory and member biographies.',
             back: 'profile-of-members/'
         },
         news: {
             key: 'news_events',
+            textPrefix: 'newsPage',
             title: 'Official News & AFNA Events',
             description: 'Read AFNA announcements, news, statements, and event details.',
             back: 'news-events/'
         },
         gallery: {
             key: 'gallery',
+            textPrefix: 'galleryPage',
             title: 'AFNA Photo Gallery',
             description: 'Explore photographs from AFNA events, meetings, and visits.',
             back: 'gallery/'
@@ -123,12 +126,11 @@
         return card;
     }
 
-    fetch(`${basePath}data/content.json`)
-        .then(response => {
-            if (!response.ok) throw new Error(`Could not load website content (${response.status}).`);
-            return response.json();
-        })
+    window.fetchAfnaContent()
         .then(data => {
+            const texts = data.texts || {};
+            heading.textContent = texts[`${page.textPrefix}Title`] || page.title;
+            description.textContent = texts[`${page.textPrefix}Description`] || page.description;
             const items = (Array.isArray(data[page.key]) ? data[page.key] : []).filter(item => {
                 if (type === 'members') return Boolean(String(item.name || item.short_name || '').trim());
                 if (type === 'news') return Boolean(String(item.title || item.description || '').trim());

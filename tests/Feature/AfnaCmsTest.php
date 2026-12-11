@@ -108,6 +108,51 @@ class AfnaCmsTest extends TestCase
         }
     }
 
+    public function test_public_content_api_is_cors_scoped_and_returns_absolute_image_urls(): void
+    {
+        config([
+            'cors.allowed_origins' => ['https://sujanaryal8.github.io'],
+            'app.url' => 'https://cms.example.test',
+            'filesystems.disks.public.url' => 'https://cms.example.test/storage',
+        ]);
+        SiteSetting::create([
+            'key' => 'branding',
+            'value' => ['logo' => '/storage/images/logo.png'],
+        ]);
+        SiteSetting::create([
+            'key' => 'popups',
+            'value' => [['popup_image' => '/storage/images/notice.jpg']],
+        ]);
+
+        $allowedResponse = $this->getJson(route('api.site-content'), [
+            'Origin' => 'https://sujanaryal8.github.io',
+        ])
+            ->assertOk()
+            ->assertHeader('Access-Control-Allow-Origin', 'https://sujanaryal8.github.io');
+        $this->assertStringContainsString('no-store', (string) $allowedResponse->headers->get('Cache-Control'));
+
+        $this->assertSame(
+            'https://cms.example.test/storage/images/logo.png',
+            $allowedResponse->json('branding.logo'),
+        );
+        $this->assertSame(
+            'https://cms.example.test/storage/images/notice.jpg',
+            $allowedResponse->json('popups.0.popup_image'),
+        );
+        $this->assertArrayNotHasKey('users', $allowedResponse->json());
+        $this->assertArrayNotHasKey('contact_messages', $allowedResponse->json());
+
+        $blockedResponse = $this->getJson(route('api.site-content'), [
+            'Origin' => 'https://untrusted.example',
+        ])
+            ->assertOk()
+            ->assertHeader('Access-Control-Allow-Origin', 'https://sujanaryal8.github.io');
+        $this->assertNotSame(
+            'https://untrusted.example',
+            $blockedResponse->headers->get('Access-Control-Allow-Origin'),
+        );
+    }
+
     public function test_admin_can_save_site_content_and_the_homepage_uses_it(): void
     {
         $admin = User::factory()->create(['is_admin' => true]);

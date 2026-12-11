@@ -10,6 +10,7 @@ Route::get('/', HomeController::class)->name('home');
 Route::get('/profiles', [HomeController::class, 'profiles'])->name('profiles.index');
 Route::get('/news', [HomeController::class, 'news'])->name('news.index');
 Route::get('/gallery', [HomeController::class, 'gallery'])->name('gallery.index');
+Route::get('/api/site-content', [HomeController::class, 'content'])->name('api.site-content');
 Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('contact.store');

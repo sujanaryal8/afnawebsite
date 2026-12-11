@@ -33,8 +33,14 @@ The homepage's **View More Profiles**, **View More News & Events**, and **View M
 
 The right-hand iframe previews the real page as you edit; **Save** persists your changes. The browser also keeps a draft while you work. Contact submissions are stored in the database; email notifications are sent when mail is configured.
 
+## Connect GitHub Pages to the CMS
+
+GitHub Pages serves the static frontend only; it cannot run Laravel or its database. Deploy this Laravel application on PHP hosting using [DEPLOY.md](./DEPLOY.md), set `AFNA_GITHUB_PAGES_ORIGIN=https://sujanaryal8.github.io` in the Laravel environment, then set `window.AFNA_BACKEND_URL` in `site-config.js` to the deployed Laravel base URL (for example, `https://cms.example.com`). Do not include `/admin` or `/api/site-content` in that value.
+
+The static site then reads live, public website content from the Laravel `/api/site-content` endpoint, and the footer's **CMS Admin** link opens the Laravel login. If the backend URL is blank or the API is unavailable, the site uses its checked-in `data/content.json` snapshot. CMS edits appear on GitHub Pages once the backend is deployed and configured. Never place passwords, API keys, or other secrets in `site-config.js`.
+
 ## Deploy
 
-Keep the menu route folders, full-directory page folders, `route-loader.js`, `collection-loader.js`, `collection.css`, and the `data` directory alongside `index.html` when publishing to GitHub Pages. Menu clicks scroll to the selected section without changing the URL. **View More** links open separate pages containing all entries from `data/content.json`.
+Keep the menu route folders, full-directory page folders, `route-loader.js`, `site-config.js`, `content-client.js`, `collection-loader.js`, `collection.css`, and the `data` directory alongside `index.html` when publishing to GitHub Pages. Menu clicks scroll to the selected section without changing the URL. **View More** links open separate pages containing all CMS entries.
 
 See [DEPLOY.md](./DEPLOY.md) for cPanel deployment instructions.
