@@ -18,6 +18,7 @@ collections:
           - label: Theme
             name: theme
             widget: object
+            collapsed: true
             fields:
               - { label: Primary, name: primary, widget: color }
               - { label: Accent, name: accent, widget: color }
@@ -35,6 +36,7 @@ collections:
           - label: Branding
             name: branding
             widget: object
+            collapsed: true
             fields:
               - { label: Website title, name: site_title, widget: string }
               - { label: Logo, name: logo, widget: image, required: false }
@@ -42,6 +44,7 @@ collections:
           - label: Website text and headings
             name: texts
             widget: object
+            collapsed: true
             fields:
               - { label: Seal year, name: sealYear, widget: string, required: false }
               - { label: Short name, name: brandAcronym, widget: string, required: false }
@@ -99,10 +102,13 @@ collections:
           - label: Hero slides
             name: hero
             widget: object
+            collapsed: true
             fields:
               - label: Photos
                 name: photos
                 widget: list
+                collapsed: true
+                minimize_collapsed: true
                 summary: '{{fields.caption}}'
                 fields:
                   - { label: Image, name: image, widget: image }
@@ -113,6 +119,8 @@ collections:
           - label: Objectives
             name: objectives
             widget: list
+            collapsed: true
+            minimize_collapsed: true
             summary: '{{fields.text}}'
             fields:
               - { label: Objective, name: text, widget: text }
@@ -120,6 +128,8 @@ collections:
           - label: Popups
             name: popups
             widget: list
+            collapsed: true
+            minimize_collapsed: true
             summary: '{{fields.title}}'
             fields:
               - { label: Enabled, name: enabled, widget: boolean, default: true }
@@ -139,6 +149,8 @@ collections:
           - label: Executive committee
             name: executive_committee
             widget: list
+            collapsed: true
+            minimize_collapsed: true
             summary: '{{fields.role}} - {{fields.name}}'
             fields:
               - { label: Name, name: name, widget: string, required: false }
@@ -155,6 +167,8 @@ collections:
           - label: Former ambassadors
             name: members
             widget: list
+            collapsed: true
+            minimize_collapsed: true
             summary: '{{fields.name}}'
             fields:
               - { label: Full name, name: name, widget: string, required: false }
@@ -181,6 +195,8 @@ collections:
           - label: News and events
             name: news_events
             widget: list
+            collapsed: true
+            minimize_collapsed: true
             summary: '{{fields.title}}'
             fields:
               - { label: Category, name: category, widget: string, required: false }
@@ -201,6 +217,8 @@ collections:
           - label: Gallery
             name: gallery
             widget: list
+            collapsed: true
+            minimize_collapsed: true
             summary: '{{fields.title}}'
             fields:
               - { label: Image, name: image, widget: image, required: false }
