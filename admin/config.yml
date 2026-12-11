@@ -278,7 +278,7 @@ collections:
                 name: description
                 widget: richtext
                 required: false
-                hint: "The full text appears on the News & Events page; the homepage automatically shows a short 180-character excerpt."
+                hint: "The News & Events page shows a preview; Read more opens the complete notice in a popup. The homepage shows a 180-character excerpt."
               - { label: Link label, name: link_text, widget: string, required: false }
               - { label: Link URL, name: link_url, widget: string, required: false }
               - { label: Icon name, name: icon, widget: string, required: false }
@@ -307,7 +307,7 @@ collections:
           - label: Gallery items
             name: gallery
             widget: list
-            collapsed: true
+            collapsed: false
             minimize_collapsed: true
             summary: '{{fields.title}}'
             fields:
@@ -321,16 +321,14 @@ collections:
               - label: Additional album photos
                 name: photos
                 widget: list
-                collapsed: true
+                collapsed: false
                 minimize_collapsed: true
-                summary: '{{fields.caption}}'
-                hint: "Add one item for each additional photo. Recommended size: 1200 × 800 px (3:2 landscape)."
-                fields:
-                  - label: Photo
-                    name: image
-                    widget: image
-                    hint: "Recommended size: 1200 × 800 px (3:2 landscape)."
-                  - { label: Caption, name: caption, widget: string, required: false }
+                hint: "Use Add Additional album photos to upload one photo, then repeat to add more. Recommended size: 1200 × 800 px (3:2 landscape)."
+                field:
+                  label: Photo
+                  name: photo
+                  widget: image
+                  hint: "Recommended size: 1200 × 800 px (3:2 landscape)."
 
   - name: contact
     label: Contact

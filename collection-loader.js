@@ -29,6 +29,16 @@
     const grid = document.getElementById('collectionGrid');
     const profileDialog = document.getElementById('profileDialog');
     const profileDialogContent = document.getElementById('profileDialogContent');
+    const newsDialog = document.getElementById('newsDialog');
+
+    if (newsDialog) {
+        newsDialog.querySelectorAll('[data-news-dialog-close]').forEach(button => {
+            button.addEventListener('click', () => newsDialog.close());
+        });
+        newsDialog.addEventListener('click', event => {
+            if (event.target === newsDialog) newsDialog.close();
+        });
+    }
 
     if (!page || !heading || !description || !grid) {
         console.error('Collection page is missing its required configuration.');
@@ -164,34 +174,36 @@
         profileDialog.showModal();
     }
 
-    function makeNewsDescription(description) {
-        const previewLength = 280;
-        const fullText = window.getAfnaTextExcerpt(description, Infinity);
-        if (fullText.length <= previewLength) {
-            return richTextElement('div', 'rich-text', description);
+    function openNewsDialog(item) {
+        const title = document.getElementById('newsDialogTitle');
+        const category = document.getElementById('newsDialogCategory');
+        const meta = document.getElementById('newsDialogMeta');
+        const content = document.getElementById('newsDialogDescription');
+        if (!newsDialog || !title || !category || !meta || !content) {
+            console.error('News details dialog is missing from the collection page.');
+            return;
         }
 
-        const preview = richTextElement(
-            'div',
-            'rich-text',
-            window.getAfnaTextExcerpt(description, previewLength),
-        );
-        const full = richTextElement('div', 'rich-text', description);
-        full.hidden = true;
+        title.textContent = item.title || 'AFNA News';
+        category.textContent = item.category || 'News & Events';
+        category.hidden = !item.category;
+        meta.textContent = item.meta || '';
+        meta.hidden = !item.meta;
+        content.innerHTML = window.renderAfnaRichText(item.description || '');
+        newsDialog.showModal();
+    }
 
+    function makeNewsDescription(item) {
+        const description = String(item.description || '');
+        const preview = richTextElement('div', 'rich-text', window.getAfnaTextExcerpt(description, 280));
         const toggle = element('button', 'collection-action news-read-more', 'Read more');
         toggle.type = 'button';
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.addEventListener('click', () => {
-            const expanded = toggle.getAttribute('aria-expanded') !== 'true';
-            preview.hidden = expanded;
-            full.hidden = !expanded;
-            toggle.setAttribute('aria-expanded', String(expanded));
-            toggle.textContent = expanded ? 'Read less' : 'Read more';
-        });
+        toggle.setAttribute('aria-haspopup', 'dialog');
+        toggle.setAttribute('aria-controls', 'newsDialog');
+        toggle.addEventListener('click', () => openNewsDialog(item));
 
         const descriptionBlock = element('div', 'news-description');
-        descriptionBlock.append(preview, full, toggle);
+        descriptionBlock.append(preview, toggle);
         return descriptionBlock;
     }
 
@@ -202,7 +214,7 @@
         if (item.category) body.append(element('p', 'collection-tag', item.category));
         body.append(element('h2', '', item.title || 'AFNA News'));
         if (item.meta) body.append(element('p', 'collection-meta', item.meta));
-        if (item.description) body.append(makeNewsDescription(item.description));
+        if (item.description) body.append(makeNewsDescription(item));
         const text = String(item.link_text || 'Read more').replace(/\s*\u00e2\u2020\u2019$/, '');
         const target = String(item.link_url || '').trim();
         if (target && target !== '#') {
