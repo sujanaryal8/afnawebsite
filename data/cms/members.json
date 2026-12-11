@@ -1,8 +1,8 @@
 {
   "members": [
     {
-      "badge": "Envoy",
-      "summary": "Dr. Shankar Prasad Sharma is a distinguished Nepali economist, diplomat and public policy expert with extensive national and international experience. ",
+      "badge": "",
+      "summary": "",
       "bio": "Dr. Shankar Prasad Sharma is a distinguished Nepali economist, diplomat and public policy expert with extensive national and international experience. He served as Ambassador of Nepal to India (2022–2026) and previously to the United States (2009–2014). He was Vice-Chairman of Nepal’s National Planning Commission (2002–2006), where he contributed to major economic policy and planning reforms. He also served as Senior Economic Advisor to the Ministry of Finance, Professor of Economics at Tribhuvan University, and Senior Economist at the Institute of Southeast Asian Studies, Singapore. He holds a PhD in Economics from the University of Hawaii. ",
       "name": "Amb. Dr. Shankar Sharma",
       "short_name": "Amb. Dr. Shankar Sharma",
@@ -11,8 +11,19 @@
       "photo": "uploads/20261130042143-a93b18.png",
       "sub_line": "President, AFNA",
       "host_mission": "India",
-      "tag": "Career Diplomat",
+      "tag": "",
       "host_label": "",
+      "role_line": "Former Ambassador"
+    },
+    {
+      "bio": "Amb. Vijay Kant Karna is a veteran diplomat, academic, and strategic expert who serves as the Executive Chairperson of the Centre for Social Innovation and Foreign Policy (CESIF), Nepal. A former Professor of Political Science at Tribhuvan University and editor of a national English daily, his extensive career includes serving as Nepal's Ambassador to Denmark (2008–2012) and worked as a UNDP Senior Facilitator for its Conflict Prevention Program.",
+      "name": "Amb. Vijay Kant Karn",
+      "short_name": "Amb. Vijay Kant Karn",
+      "full_post": "Denmark | 2008-2012",
+      "gradient": "from-afna-primary to-afna-dark",
+      "photo": "uploads/amb-vijay-kant-karn.jpg",
+      "host_mission": "Denmark",
+      "tag": "",
       "role_line": "Former Ambassador"
     }
   ],
