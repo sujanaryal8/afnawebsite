@@ -34,17 +34,17 @@
     }
   ],
   "texts": {
-    "heroBadge": "Our Vision",
-    "heroTagline": "To be the premier consultative forum of diplomatic expertise, dedicated to elevating Nepal’s dignity and safeguarding national interests on the global stage.",
-    "aboutBadge": "About The Forum (Charter Chapter 2, Sec. 4)",
-    "aboutTitle": "Vision, Mission & Objectives",
     "aboutVisionTitle": "Our Vision",
-    "aboutVision": "To be the premier consultative forum of diplomatic expertise, dedicated to elevating Nepalâ€™s dignity and safeguarding national interests on the global stage.",
-    "aboutMissionTitle": "Our Mission",
-    "aboutMission": "To bring together former ambassadors to share their experience, advise on foreign policy and diplomacy, and support Nepal's national interest.",
-    "aboutObjTitle": "Core Objectives",
     "execKicker": "Leadership & Governance",
     "execTitle": "Executive Committee",
-    "execSub": "Current office bearers leading the Association of Former Nepali Ambassadors"
+    "heroBadge": "Our Vision",
+    "aboutTitle": "Vision, Mission & Objectives",
+    "aboutObjTitle": "Core Objectives",
+    "execSub": "Current office bearers leading the Association of Former Nepali Ambassadors",
+    "heroTagline": "To be the premier consultative forum of diplomatic expertise, dedicated to elevating Nepal’s dignity and safeguarding national interests on the global stage.",
+    "aboutVision": "To be the premier consultative forum of diplomatic expertise, dedicated to elevating Nepalâ€™s dignity and safeguarding national interests on the global stage.",
+    "aboutBadge": "About The Forum",
+    "aboutMissionTitle": "Our Mission",
+    "aboutMission": "To bring together former ambassadors to share their experience, advise on foreign policy and diplomacy, and support Nepal's national interest."
   }
 }
