@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AFNA - Association of Former Nepali Ambassadors</title>
     <script src="site-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@18.4.1/lib/marked.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
     <script src="content-client.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -28,6 +30,16 @@
           --font-head:"Plus Jakarta Sans",sans-serif;--font-body:"Plus Jakarta Sans",sans-serif;--font-serif:Merriweather,serif}
         body{background:var(--page-bg)} h1,h2,h3,h4{font-family:var(--font-head)}
         .sec-a{background:var(--sec-a)} .sec-b{background:var(--sec-b)} .footer-bg{background:var(--footer-bg)}
+        .rich-text> :first-child{margin-top:0}
+        .rich-text> :last-child{margin-bottom:0}
+        .rich-text p,.rich-text h1,.rich-text h2,.rich-text h3,.rich-text h4,.rich-text h5,.rich-text h6{margin:.5rem 0}
+        .rich-text ul,.rich-text ol{margin:.5rem 0;padding-left:1.5rem}
+        .rich-text ul{list-style:disc}
+        .rich-text ol{list-style:decimal}
+        .rich-text blockquote{margin:.75rem 0;border-left:3px solid #1d63dc;padding-left:.75rem;color:#475569}
+        .rich-text a{color:#0b3b8c;text-decoration:underline}
+        .rich-text pre{overflow:auto;padding:.75rem;border-radius:.5rem;background:#f1f5f9}
+        .rich-text code{border-radius:.2rem;background:#f1f5f9;padding:.1rem .25rem}
         .nav-link.active {
             color: rgb(var(--c-primary));
             border-bottom: 2px solid rgb(var(--c-primary));
@@ -181,7 +193,7 @@
                 <span id="heroBadge" data-cms="heroBadge" data-label="Badge" data-group="2. Hero" class="inline-block bg-afna-accent/90 text-white text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-md mb-3 shadow">
                     Our Vision
                 </span>
-                <h1 id="heroTagline" data-cms="heroTagline" data-label="Main hero text" data-group="2. Hero" class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-snug drop-shadow-md">
+                <h1 id="heroTagline" data-cms="heroTagline" data-label="Main hero text" data-group="2. Hero" class="rich-text text-xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-snug drop-shadow-md">
                     To be the premier consultative forum of diplomatic expertise, dedicated to elevating Nepal’s dignity and safeguarding national interests on the global stage.
                 </h1>
             </div>
@@ -205,7 +217,7 @@
                         <i class="fa-solid fa-eye"></i>
                     </div>
                     <h3 class="text-xl font-bold text-afna-dark mb-3" data-cms="aboutVisionTitle" data-label="Vision card title" data-group="3. About & Committee">Our Vision</h3>
-                    <p id="aboutVision" data-cms="aboutVision" data-label="Vision text" data-group="3. About & Committee" class="text-slate-700 text-sm leading-relaxed">To be the premier consultative forum of diplomatic expertise, dedicated to elevating Nepal’s dignity and safeguarding national interests on the global stage.</p>
+                    <div id="aboutVision" data-cms="aboutVision" data-label="Vision text" data-group="3. About & Committee" class="rich-text text-slate-700 text-sm leading-relaxed">To be the premier consultative forum of diplomatic expertise, dedicated to elevating Nepal’s dignity and safeguarding national interests on the global stage.</div>
                 </div>
 
                 <div class="bg-afna-light/50 border border-blue-100 rounded-2xl p-6 sm:p-8 hover:shadow-lg transition">
@@ -213,7 +225,7 @@
                         <i class="fa-solid fa-compass"></i>
                     </div>
                     <h3 class="text-xl font-bold text-afna-dark mb-3" data-cms="aboutMissionTitle" data-label="Mission card title" data-group="3. About & Committee">Our Mission</h3>
-                    <p id="aboutMission" data-cms="aboutMission" data-label="Mission text" data-group="3. About & Committee" class="text-slate-700 text-sm leading-relaxed">To bring together former ambassadors to share their experience, advise on foreign policy and diplomacy, and support Nepal’s national interest.</p>
+                    <div id="aboutMission" data-cms="aboutMission" data-label="Mission text" data-group="3. About & Committee" class="rich-text text-slate-700 text-sm leading-relaxed">To bring together former ambassadors to share their experience, advise on foreign policy and diplomacy, and support Nepal’s national interest.</div>
                 </div>
 
                 <div class="bg-afna-light/50 border border-blue-100 rounded-2xl p-6 sm:p-8 hover:shadow-lg transition">
@@ -230,7 +242,7 @@
                 <div class="text-center max-w-2xl mx-auto mb-10">
                     <span class="text-xs font-bold uppercase tracking-widest text-afna-accent" data-cms="execKicker" data-label="Committee small label" data-group="3. About & Committee">Leadership & Governance</span>
                     <h3 class="text-2xl sm:text-3xl font-extrabold text-afna-dark mt-1" data-cms="execTitle" data-label="Committee title" data-group="3. About & Committee">Executive Committee</h3>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-2" data-cms="execSub" data-label="Committee description" data-group="3. About & Committee">Current office bearers leading the Association of Former Nepali Ambassadors</p>
+                    <div class="rich-text text-xs sm:text-sm text-slate-500 mt-2" data-cms="execSub" data-label="Committee description" data-group="3. About & Committee">Current office bearers leading the Association of Former Nepali Ambassadors</div>
                 </div>
                 <div class="flex items-center gap-3">
                     <button id="execCommitteePrev" type="button" onclick="scrollExecutiveCommittee(-1)" aria-label="Previous executive committee members"
@@ -332,9 +344,9 @@
                 <div class="lg:col-span-5 space-y-5">
                     <span class="text-xs font-bold uppercase tracking-widest text-blue-300 bg-white/10 px-3 py-1 rounded-full" data-cms="contactBadge" data-label="Contact label" data-group="5. Contact & Footer">Contact Secretariat</span>
                     <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-cms="contactTitle" data-label="Contact title" data-group="5. Contact & Footer">Get In Touch With AFNA</h2>
-                    <p class="text-blue-100/80 text-sm leading-relaxed" data-cms="contactIntro" data-label="Contact intro" data-group="5. Contact & Footer">
+                    <div class="rich-text text-blue-100/80 text-sm leading-relaxed" data-cms="contactIntro" data-label="Contact intro" data-group="5. Contact & Footer">
                         For official correspondence, diplomatic consultations, event inquiries, or membership records, please contact the AFNA Secretariat in Kathmandu.
-                    </p>
+                    </div>
 
                     <div class="space-y-4 pt-3 text-sm text-blue-100">
                         <div class="flex items-start space-x-3.5">
@@ -343,7 +355,7 @@
                             </div>
                             <div>
                                 <strong class="block text-white text-xs uppercase tracking-wider" data-cms="contactAddrLabel" data-label="Address label" data-group="5. Contact & Footer">Secretariat Address</strong>
-                                <span id="contactAddress" data-cms="contactAddress" data-label="Address" data-group="5. Contact & Footer">Gairidhara-2, Kathmandu, Nepal</span>
+                                <div id="contactAddress" data-cms="contactAddress" data-label="Address" data-group="5. Contact & Footer">Gairidhara-2, Kathmandu, Nepal</div>
                             </div>
                         </div>
 
@@ -406,7 +418,7 @@
     <footer class="footer-bg text-slate-400 text-xs py-6 border-t border-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
             <div>
-                <p data-cms="footerText" data-label="Footer copyright" data-group="5. Contact & Footer">&copy; 2026 Association of Former Nepali Ambassadors (AFNA). Est. 2078 B.S. All Rights Reserved.</p>
+                <div class="rich-text" data-cms="footerText" data-label="Footer copyright" data-group="5. Contact & Footer">&copy; 2026 Association of Former Nepali Ambassadors (AFNA). Est. 2078 B.S. All Rights Reserved.</div>
             </div>
             <div class="flex flex-wrap justify-center items-center space-x-5">
                 <a href="home/" data-route-target="home" class="hover:text-white" data-cms="footerHome" data-label="Footer: Home" data-group="5. Contact & Footer">Home</a>
@@ -475,7 +487,7 @@
                 </div>
                 <div>
                     <strong class="text-slate-900 text-xs uppercase block mb-1">Diplomatic Biography:</strong>
-                    <p id="modalBio" class="text-slate-700 text-xs sm:text-sm leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200/70"></p>
+                    <div id="modalBio" class="rich-text text-slate-700 text-xs sm:text-sm leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200/70"></div>
                 </div>
             </div>
 
@@ -529,9 +541,19 @@
         }
         function applyTexts(d) {
             const T = d.texts || {}, S = d.styles || {};
+            const richTextKeys = new Set([
+                'footerText', 'heroTagline', 'aboutVision', 'aboutMission',
+                'execSub', 'contactIntro', 'contactAddress'
+            ]);
             document.querySelectorAll('[data-cms]').forEach(el => {
                 const k = el.dataset.cms;
-                if (T[k] != null) el.textContent = T[k];
+                if (T[k] != null) {
+                    if (richTextKeys.has(k)) {
+                        el.innerHTML = window.renderAfnaRichText(T[k], k === 'heroTagline');
+                    } else {
+                        el.textContent = T[k];
+                    }
+                }
                 const s = S[k] || {};
                 el.style.removeProperty('color');
                 el.style.removeProperty('font-size');
@@ -592,7 +614,10 @@
             popupAuto = data.popup_auto !== false;
             const delaySeconds = parseFloat(data.popup_delay);
             popupDelay = (Number.isFinite(delaySeconds) ? Math.max(0, delaySeconds) : 0.35) * 1000;
-            if (data.objectives) document.getElementById('aboutObjectives').innerHTML = data.objectives.map(o => `<li>${o.text || o}</li>`).join('');
+            if (data.objectives) {
+                document.getElementById('aboutObjectives').innerHTML = data.objectives
+                    .map(o => `<li class="rich-text">${window.renderAfnaRichText(o.text || o)}</li>`).join('');
+            }
 
             // Executive Committee
             if (data.executive_committee) {
@@ -651,7 +676,7 @@
                                         <h3 class="text-base sm:text-lg font-bold text-slate-900">${m.short_name || m.name}</h3>
                                         <p class="text-xs text-afna-primary font-bold uppercase tracking-wider mt-0.5">${m.role_line}</p>
                                         <p class="text-[11px] text-slate-500 mt-0.5">${m.sub_line}</p>
-                                        <p class="text-xs text-slate-600 mt-3 leading-relaxed line-clamp-3">${m.summary}</p>
+                                        <div class="rich-text text-xs text-slate-600 mt-3 leading-relaxed line-clamp-3">${window.renderAfnaRichText(m.summary || '')}</div>
                                     </div>
                                 </div>
                             </div>
@@ -689,7 +714,7 @@
                                     <p class="text-xs text-blue-200 mt-2"><i class="fa-solid ${item.icon || 'fa-newspaper'} me-1"></i> ${item.meta}</p>
                                 </div>
                                 <div class="p-6">
-                                    <p class="text-sm text-slate-600 leading-relaxed">${item.description}</p>
+                                    <div class="rich-text text-sm text-slate-600 leading-relaxed">${window.renderAfnaRichText(item.description || '')}</div>
                                 </div>
                             </div>
                             <div class="px-6 pb-6">
@@ -853,17 +878,17 @@
 
             // Message Body
             const bodyParts = [];
-            if (p.greeting) bodyParts.push(`<p>${p.greeting}</p>`);
+            if (p.greeting) bodyParts.push(p.greeting);
             if (Array.isArray(p.paragraphs)) {
                 p.paragraphs.forEach(para => {
-                    if (para && para.trim()) bodyParts.push(`<p>${para}</p>`);
+                    if (para && para.trim()) bodyParts.push(para);
                 });
             }
             if (p.sign_off) {
-                bodyParts.push(`<p class="font-sans font-bold text-afna-dark pt-2">Warm regards,<br>${p.sign_off}</p>`);
+                bodyParts.push(`**Warm regards,**  \n${p.sign_off}`);
             }
             const bodyEl = document.getElementById('presBody');
-            bodyEl.innerHTML = bodyParts.join('');
+            bodyEl.innerHTML = window.renderAfnaRichText(bodyParts.join('\n\n'));
             bodyEl.style.display = bodyParts.length ? 'block' : 'none';
 
             // Counter & Next Button
@@ -902,7 +927,7 @@
             document.getElementById('modalName').innerText = m.name;
             document.getElementById('modalPost').innerText = m.full_post || m.host_mission;
             document.getElementById('modalBackground').innerText = m.role_line;
-            document.getElementById('modalBio').innerText = m.bio;
+            document.getElementById('modalBio').innerHTML = window.renderAfnaRichText(m.bio || '');
             openModal('dossierModal');
         }
 

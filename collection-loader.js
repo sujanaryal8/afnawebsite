@@ -39,7 +39,7 @@
     backLink.href = basePath;
     backLink.textContent = '← Back to Home';
     heading.textContent = page.title;
-    description.textContent = page.description;
+    description.innerHTML = window.renderAfnaRichText(page.description);
 
     function assetUrl(path) {
         const value = String(path || '').trim();
@@ -54,6 +54,12 @@
         const node = document.createElement(tag);
         if (className) node.className = className;
         if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+    }
+
+    function richTextElement(tag, className, markdown) {
+        const node = element(tag, className);
+        node.innerHTML = window.renderAfnaRichText(markdown || '');
         return node;
     }
 
@@ -143,12 +149,12 @@
         if (item.full_post) body.append(element('p', 'collection-meta', item.full_post));
         const role = [item.role_line, item.sub_line].filter(Boolean).join(' · ');
         if (role) body.append(element('p', 'collection-meta', role));
-        if (item.summary) body.append(element('p', 'profile-dialog-summary', item.summary));
+        if (item.summary) body.append(richTextElement('div', 'profile-dialog-summary rich-text', item.summary));
 
         const bioSection = element('section', 'profile-dialog-bio');
         bioSection.append(
             element('h3', '', 'Diplomatic Biography'),
-            element('p', '', item.bio || item.summary || 'Full biography not added yet.'),
+            richTextElement('div', 'rich-text', item.bio || item.summary || 'Full biography not added yet.'),
         );
         body.append(bioSection);
         if (item.tag) body.append(element('p', 'collection-tag', item.tag));
@@ -165,7 +171,7 @@
         if (item.category) body.append(element('p', 'collection-tag', item.category));
         body.append(element('h2', '', item.title || 'AFNA News'));
         if (item.meta) body.append(element('p', 'collection-meta', item.meta));
-        if (item.description) body.append(element('p', '', item.description));
+        if (item.description) body.append(richTextElement('div', 'rich-text', item.description));
         const text = String(item.link_text || 'Read more').replace(/\s*\u00e2\u2020\u2019$/, '');
         const target = String(item.link_url || '').trim();
         if (target && target !== '#') {
@@ -197,7 +203,9 @@
         .then(data => {
             const texts = data.texts || {};
             heading.textContent = texts[`${page.textPrefix}Title`] || page.title;
-            description.textContent = texts[`${page.textPrefix}Description`] || page.description;
+            description.innerHTML = window.renderAfnaRichText(
+                texts[`${page.textPrefix}Description`] || page.description
+            );
             if (type === 'members') grid.classList.add('profile-grid');
             const items = (Array.isArray(data[page.key]) ? data[page.key] : []).filter(item => {
                 if (type === 'members') return Boolean(String(item.name || item.short_name || '').trim());

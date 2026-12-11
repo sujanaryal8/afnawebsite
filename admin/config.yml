@@ -36,7 +36,11 @@ collections:
             widget: object
             fields:
               - { label: Website title, name: site_title, widget: string }
-              - { label: Logo, name: logo, widget: image, required: false }
+              - label: Logo
+                name: logo
+                widget: image
+                required: false
+                hint: "Recommended size: 512 × 512 px (square), transparent PNG."
           - label: Brand text
             name: texts
             widget: object
@@ -64,7 +68,7 @@ collections:
               - { label: News menu label, name: nav3, widget: string, required: false }
               - { label: Gallery menu label, name: nav4, widget: string, required: false }
               - { label: Contact menu label, name: nav5, widget: string, required: false }
-              - { label: Footer copyright, name: footerText, widget: text, required: false }
+              - { label: Footer copyright, name: footerText, widget: richtext, required: false }
               - { label: Footer home label, name: footerHome, widget: string, required: false }
               - { label: Footer about label, name: footerAbout, widget: string, required: false }
               - { label: Footer president message label, name: footerPresident, widget: string, required: false }
@@ -90,7 +94,10 @@ collections:
                 minimize_collapsed: true
                 summary: '{{fields.caption}}'
                 fields:
-                  - { label: Image, name: image, widget: image }
+                  - label: Image
+                    name: image
+                    widget: image
+                    hint: "Recommended size: 1920 × 1080 px (16:9 landscape)."
                   - { label: Caption, name: caption, widget: string, required: false }
               - { label: Rotation seconds, name: rotation_seconds, widget: number, value_type: int, min: 1 }
               - { label: Overlay opacity, name: overlay, widget: number, value_type: int, min: 0, max: 100 }
@@ -101,23 +108,27 @@ collections:
             minimize_collapsed: true
             summary: '{{fields.text}}'
             fields:
-              - { label: Objective, name: text, widget: text }
+              - { label: Objective, name: text, widget: richtext }
           - label: Homepage and About text
             name: texts
             widget: object
             fields:
               - { label: Hero badge, name: heroBadge, widget: string, required: false }
-              - { label: Hero headline, name: heroTagline, widget: text, required: false }
+              - label: Hero headline
+                name: heroTagline
+                widget: richtext
+                required: false
+                buttons: [bold, italic, strikethrough, code, link]
               - { label: About label, name: aboutBadge, widget: string, required: false }
               - { label: About heading, name: aboutTitle, widget: string, required: false }
               - { label: Vision heading, name: aboutVisionTitle, widget: string, required: false }
-              - { label: Vision, name: aboutVision, widget: text, required: false }
+              - { label: Vision, name: aboutVision, widget: richtext, required: false }
               - { label: Mission heading, name: aboutMissionTitle, widget: string, required: false }
-              - { label: Mission, name: aboutMission, widget: text, required: false }
+              - { label: Mission, name: aboutMission, widget: richtext, required: false }
               - { label: Objectives heading, name: aboutObjTitle, widget: string, required: false }
               - { label: Committee label, name: execKicker, widget: string, required: false }
               - { label: Committee heading, name: execTitle, widget: string, required: false }
-              - { label: Committee description, name: execSub, widget: text, required: false }
+              - { label: Committee description, name: execSub, widget: richtext, required: false }
 
   - name: popups
     label: Popups
@@ -137,14 +148,22 @@ collections:
               - { label: Badge, name: badge, widget: string, required: false }
               - { label: Name, name: name, widget: string, required: false }
               - { label: Title, name: title, widget: string, required: false }
-              - { label: Portrait, name: photo, widget: image, required: false }
-              - { label: Notice image, name: popup_image, widget: image, required: false }
+              - label: Portrait
+                name: photo
+                widget: image
+                required: false
+                hint: "Recommended size: 600 × 600 px (square portrait)."
+              - label: Notice image
+                name: popup_image
+                widget: image
+                required: false
+                hint: "Recommended size: 1200 × 1600 px (3:4 portrait poster)."
               - label: Paragraphs
                 name: paragraphs
                 widget: list
                 collapsed: true
                 minimize_collapsed: true
-                field: { label: Paragraph, name: paragraph, widget: text }
+                field: { label: Paragraph, name: paragraph, widget: richtext }
               - { label: Sign-off, name: sign_off, widget: string, required: false }
           - { label: Open popup automatically, name: popup_auto, widget: boolean, default: true }
           - { label: Popup delay seconds, name: popup_delay, widget: number, value_type: float, min: 0 }
@@ -166,7 +185,11 @@ collections:
               - { label: Name, name: name, widget: string, required: false }
               - { label: Role, name: role, widget: string, required: false }
               - { label: Subtitle, name: subtitle, widget: string, required: false }
-              - { label: Photo, name: photo, widget: image, required: false }
+              - label: Photo
+                name: photo
+                widget: image
+                required: false
+                hint: "Recommended size: 800 × 800 px (square portrait)."
               - label: Badge color
                 name: badge_color
                 widget: select
@@ -188,7 +211,7 @@ collections:
               - { label: Members label, name: memBadge, widget: string, required: false }
               - { label: Members heading, name: memTitle, widget: string, required: false }
               - { label: Full profiles page title, name: profilesPageTitle, widget: string, required: false }
-              - { label: Full profiles page introduction, name: profilesPageDescription, widget: text, required: false }
+              - { label: Full profiles page introduction, name: profilesPageDescription, widget: richtext, required: false }
           - label: Ambassador profiles
             name: members
             widget: list
@@ -202,11 +225,15 @@ collections:
               - { label: Host mission label, name: host_label, widget: string, required: false }
               - { label: Post and tenure, name: full_post, widget: string, required: false }
               - { label: Badge, name: badge, widget: string, required: false }
-              - { label: Photo, name: photo, widget: image, required: false }
+              - label: Photo
+                name: photo
+                widget: image
+                required: false
+                hint: "Recommended size: 900 × 1200 px (3:4 portrait; cropped to square in cards)."
               - { label: Role line, name: role_line, widget: string, required: false }
               - { label: Sub-line, name: sub_line, widget: string, required: false }
-              - { label: Short summary, name: summary, widget: text, required: false }
-              - { label: Full biography, name: bio, widget: text, required: false }
+              - { label: Short summary, name: summary, widget: richtext, required: false }
+              - { label: Full biography, name: bio, widget: richtext, required: false }
               - { label: Tag, name: tag, widget: string, required: false }
               - label: Card gradient
                 name: gradient
@@ -231,7 +258,7 @@ collections:
               - { label: News label, name: newsBadge, widget: string, required: false }
               - { label: News heading, name: newsTitle, widget: string, required: false }
               - { label: Full news page title, name: newsPageTitle, widget: string, required: false }
-              - { label: Full news page introduction, name: newsPageDescription, widget: text, required: false }
+              - { label: Full news page introduction, name: newsPageDescription, widget: richtext, required: false }
           - label: News and events
             name: news_events
             widget: list
@@ -241,9 +268,13 @@ collections:
             fields:
               - { label: Category, name: category, widget: string, required: false }
               - { label: Title, name: title, widget: string }
-              - { label: Photo, name: photo, widget: image, required: false }
+              - label: Photo
+                name: photo
+                widget: image
+                required: false
+                hint: "Recommended size: 1200 × 675 px (16:9 landscape)."
               - { label: Date or place, name: meta, widget: string, required: false }
-              - { label: Description, name: description, widget: text, required: false }
+              - { label: Description, name: description, widget: richtext, required: false }
               - { label: Link label, name: link_text, widget: string, required: false }
               - { label: Link URL, name: link_url, widget: string, required: false }
               - { label: Icon name, name: icon, widget: string, required: false }
@@ -268,7 +299,7 @@ collections:
               - { label: Gallery label, name: galBadge, widget: string, required: false }
               - { label: Gallery heading, name: galTitle, widget: string, required: false }
               - { label: Full gallery page title, name: galleryPageTitle, widget: string, required: false }
-              - { label: Full gallery page introduction, name: galleryPageDescription, widget: text, required: false }
+              - { label: Full gallery page introduction, name: galleryPageDescription, widget: richtext, required: false }
           - label: Gallery items
             name: gallery
             widget: list
@@ -276,7 +307,11 @@ collections:
             minimize_collapsed: true
             summary: '{{fields.title}}'
             fields:
-              - { label: Image, name: image, widget: image, required: false }
+              - label: Image
+                name: image
+                widget: image
+                required: false
+                hint: "Recommended size: 1200 × 800 px (3:2 landscape)."
               - { label: Title, name: title, widget: string }
               - { label: Tag, name: tag, widget: string, required: false }
 
@@ -293,9 +328,9 @@ collections:
             fields:
               - { label: Contact label, name: contactBadge, widget: string, required: false }
               - { label: Contact heading, name: contactTitle, widget: string, required: false }
-              - { label: Contact introduction, name: contactIntro, widget: text, required: false }
+              - { label: Contact introduction, name: contactIntro, widget: richtext, required: false }
               - { label: Address label, name: contactAddrLabel, widget: string, required: false }
-              - { label: Address, name: contactAddress, widget: text, required: false }
+              - { label: Address, name: contactAddress, widget: richtext, required: false }
               - { label: Email label, name: contactEmailLabel, widget: string, required: false }
               - { label: Email address, name: contactEmail, widget: string, required: false }
               - { label: Phone label, name: contactPhoneLabel, widget: string, required: false }

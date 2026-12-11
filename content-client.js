@@ -15,6 +15,30 @@
         'contact.json'
     ].map(filename => `${siteBasePath}data/cms/${filename}?v=${cacheKey}`);
     let backendBaseUrl = '';
+    let richTextWarningLogged = false;
+
+    window.renderAfnaRichText = function (markdown, inline) {
+        const content = String(markdown == null ? '' : markdown);
+        if (!window.marked || !window.DOMPurify) {
+            if (!richTextWarningLogged) {
+                console.error('Rich-text rendering libraries are unavailable; displaying escaped text.');
+                richTextWarningLogged = true;
+            }
+
+            return content
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\r?\n/g, '<br>');
+        }
+
+        const options = { breaks: true, gfm: true };
+        const html = inline
+            ? window.marked.parseInline(content, options)
+            : window.marked.parse(content, options);
+
+        return window.DOMPurify.sanitize(html);
+    };
 
     try {
         const configuredUrl = String(window.AFNA_BACKEND_URL || '').trim();
