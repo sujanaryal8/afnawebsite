@@ -50,4 +50,6 @@ The Turbo site ID is public configuration; never put GitHub passwords, OAuth sec
 
 Keep the menu route folders, full-directory page folders, `admin/`, `route-loader.js`, `site-config.js`, `content-client.js`, `collection-loader.js`, `collection.css`, the `data` directory, and `uploads/` alongside `index.html` when publishing to GitHub Pages. Menu clicks scroll to the selected section without changing the URL. **View More** links open separate pages containing all CMS entries.
 
+The site loads `content-client.js` with a cache-version query in each page. Increment that version in all four HTML pages whenever the script changes so browsers fetch the new file instead of reusing stale code.
+
 See [DEPLOY.md](./DEPLOY.md) for cPanel deployment instructions.
