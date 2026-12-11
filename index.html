@@ -517,7 +517,7 @@
 
         function normalizeAssetPath(path) {
             if (!path) return '';
-            return path.replace(/^\/assets\//, 'assets/');
+            return path.replace(/^\/(assets|uploads)\//, '$1/');
         }
 
         async function loadSiteContent() {

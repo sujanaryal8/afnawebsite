@@ -1,0 +1,208 @@
+backend:
+  name: turbo-github
+  turbo_site_id: REPLACE_WITH_YOUR_DECAP_TURBO_SITE_ID
+  branch: main
+
+publish_mode: simple
+media_folder: uploads
+public_folder: uploads
+
+collections:
+  - name: site
+    label: Website Content
+    files:
+      - name: content
+        label: Homepage, sections & media
+        file: data/content.json
+        fields:
+          - label: Theme
+            name: theme
+            widget: object
+            fields:
+              - { label: Primary, name: primary, widget: color }
+              - { label: Accent, name: accent, widget: color }
+              - { label: Dark, name: dark, widget: color }
+              - { label: Light, name: light, widget: color }
+              - { label: Crimson, name: crimson, widget: color }
+              - { label: Page background, name: pageBg, widget: color }
+              - { label: Section A, name: secA, widget: color }
+              - { label: Section B, name: secB, widget: color }
+              - { label: Footer background, name: footerBg, widget: color }
+              - { label: Heading font, name: fontHead, widget: string }
+              - { label: Body font, name: fontBody, widget: string }
+              - { label: Serif font, name: fontSerif, widget: string }
+
+          - label: Branding
+            name: branding
+            widget: object
+            fields:
+              - { label: Website title, name: site_title, widget: string }
+              - { label: Logo, name: logo, widget: image, required: false }
+
+          - label: Website text and headings
+            name: texts
+            widget: object
+            fields:
+              - { label: Seal year, name: sealYear, widget: string, required: false }
+              - { label: Short name, name: brandAcronym, widget: string, required: false }
+              - { label: Year badge, name: brandYearBadge, widget: string, required: false }
+              - { label: Full name, name: brandFullName, widget: string, required: false }
+              - { label: Tagline under name, name: brandTagline, widget: string, required: false }
+              - { label: Home menu label, name: nav0, widget: string, required: false }
+              - { label: About menu label, name: nav1, widget: string, required: false }
+              - { label: Members menu label, name: nav2, widget: string, required: false }
+              - { label: News menu label, name: nav3, widget: string, required: false }
+              - { label: Gallery menu label, name: nav4, widget: string, required: false }
+              - { label: Contact menu label, name: nav5, widget: string, required: false }
+              - { label: Hero badge, name: heroBadge, widget: string, required: false }
+              - { label: Hero headline, name: heroTagline, widget: text, required: false }
+              - { label: About label, name: aboutBadge, widget: string, required: false }
+              - { label: About heading, name: aboutTitle, widget: string, required: false }
+              - { label: Vision heading, name: aboutVisionTitle, widget: string, required: false }
+              - { label: Vision, name: aboutVision, widget: text, required: false }
+              - { label: Mission heading, name: aboutMissionTitle, widget: string, required: false }
+              - { label: Mission, name: aboutMission, widget: text, required: false }
+              - { label: Objectives heading, name: aboutObjTitle, widget: string, required: false }
+              - { label: Committee label, name: execKicker, widget: string, required: false }
+              - { label: Committee heading, name: execTitle, widget: string, required: false }
+              - { label: Committee description, name: execSub, widget: text, required: false }
+              - { label: Members label, name: memBadge, widget: string, required: false }
+              - { label: Members heading, name: memTitle, widget: string, required: false }
+              - { label: News label, name: newsBadge, widget: string, required: false }
+              - { label: News heading, name: newsTitle, widget: string, required: false }
+              - { label: Gallery label, name: galBadge, widget: string, required: false }
+              - { label: Gallery heading, name: galTitle, widget: string, required: false }
+              - { label: Contact label, name: contactBadge, widget: string, required: false }
+              - { label: Contact heading, name: contactTitle, widget: string, required: false }
+              - { label: Contact introduction, name: contactIntro, widget: text, required: false }
+              - { label: Address label, name: contactAddrLabel, widget: string, required: false }
+              - { label: Address, name: contactAddress, widget: text, required: false }
+              - { label: Email label, name: contactEmailLabel, widget: string, required: false }
+              - { label: Email address, name: contactEmail, widget: string, required: false }
+              - { label: Phone label, name: contactPhoneLabel, widget: string, required: false }
+              - { label: Phone, name: contactPhone, widget: string, required: false }
+              - { label: Contact form heading, name: formTitle, widget: string, required: false }
+              - { label: Footer copyright, name: footerText, widget: text, required: false }
+              - { label: Footer home label, name: footerHome, widget: string, required: false }
+              - { label: Footer about label, name: footerAbout, widget: string, required: false }
+              - { label: Footer president message label, name: footerPresident, widget: string, required: false }
+              - { label: Footer members label, name: footerMembers, widget: string, required: false }
+              - { label: Footer news label, name: footerNews, widget: string, required: false }
+              - { label: Footer gallery label, name: footerGallery, widget: string, required: false }
+              - { label: Full profiles page title, name: profilesPageTitle, widget: string, required: false }
+              - { label: Full profiles page introduction, name: profilesPageDescription, widget: text, required: false }
+              - { label: Full news page title, name: newsPageTitle, widget: string, required: false }
+              - { label: Full news page introduction, name: newsPageDescription, widget: text, required: false }
+              - { label: Full gallery page title, name: galleryPageTitle, widget: string, required: false }
+              - { label: Full gallery page introduction, name: galleryPageDescription, widget: text, required: false }
+
+          - label: Hero slides
+            name: hero
+            widget: object
+            fields:
+              - label: Photos
+                name: photos
+                widget: list
+                summary: '{{fields.caption}}'
+                fields:
+                  - { label: Image, name: image, widget: image }
+                  - { label: Caption, name: caption, widget: string, required: false }
+              - { label: Rotation seconds, name: rotation_seconds, widget: number, value_type: int, min: 1 }
+              - { label: Overlay opacity, name: overlay, widget: number, value_type: int, min: 0, max: 100 }
+
+          - label: Objectives
+            name: objectives
+            widget: list
+            summary: '{{fields.text}}'
+            fields:
+              - { label: Objective, name: text, widget: text }
+
+          - label: Popups
+            name: popups
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Enabled, name: enabled, widget: boolean, default: true }
+              - { label: Badge, name: badge, widget: string, required: false }
+              - { label: Name, name: name, widget: string, required: false }
+              - { label: Title, name: title, widget: string, required: false }
+              - { label: Portrait, name: photo, widget: image, required: false }
+              - { label: Notice image, name: popup_image, widget: image, required: false }
+              - label: Paragraphs
+                name: paragraphs
+                widget: list
+                field: { label: Paragraph, name: paragraph, widget: text }
+              - { label: Sign-off, name: sign_off, widget: string, required: false }
+          - { label: Open popup automatically, name: popup_auto, widget: boolean, default: true }
+          - { label: Popup delay seconds, name: popup_delay, widget: number, value_type: float, min: 0 }
+
+          - label: Executive committee
+            name: executive_committee
+            widget: list
+            summary: '{{fields.role}} - {{fields.name}}'
+            fields:
+              - { label: Name, name: name, widget: string, required: false }
+              - { label: Role, name: role, widget: string, required: false }
+              - { label: Subtitle, name: subtitle, widget: string, required: false }
+              - { label: Photo, name: photo, widget: image, required: false }
+              - label: Badge color
+                name: badge_color
+                widget: select
+                options: [primary, accent, dark, slate]
+                default: primary
+              - { label: President, name: is_president, widget: boolean, default: false }
+
+          - label: Former ambassadors
+            name: members
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { label: Full name, name: name, widget: string, required: false }
+              - { label: Name on card, name: short_name, widget: string, required: false }
+              - { label: Host country or mission, name: host_mission, widget: string, required: false }
+              - { label: Host mission label, name: host_label, widget: string, required: false }
+              - { label: Post and tenure, name: full_post, widget: string, required: false }
+              - { label: Badge, name: badge, widget: string, required: false }
+              - { label: Photo, name: photo, widget: image, required: false }
+              - { label: Role line, name: role_line, widget: string, required: false }
+              - { label: Sub-line, name: sub_line, widget: string, required: false }
+              - { label: Short summary, name: summary, widget: text, required: false }
+              - { label: Full biography, name: bio, widget: text, required: false }
+              - { label: Tag, name: tag, widget: string, required: false }
+              - label: Card gradient
+                name: gradient
+                widget: select
+                options:
+                  - { label: Main to dark, value: 'from-afna-primary to-afna-dark' }
+                  - { label: Accent to main, value: 'from-afna-accent to-afna-primary' }
+                  - { label: Dark to grey, value: 'from-afna-dark to-slate-700' }
+                  - { label: Red to dark, value: 'from-afna-crimson to-afna-dark' }
+
+          - label: News and events
+            name: news_events
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Category, name: category, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Photo, name: photo, widget: image, required: false }
+              - { label: Date or place, name: meta, widget: string, required: false }
+              - { label: Description, name: description, widget: text, required: false }
+              - { label: Link label, name: link_text, widget: string, required: false }
+              - { label: Link URL, name: link_url, widget: string, required: false }
+              - { label: Icon name, name: icon, widget: string, required: false }
+              - label: Header color
+                name: header_style
+                widget: select
+                options: [primary, dark, accent]
+                default: primary
+              - { label: Open link in a new tab, name: external, widget: boolean, default: false }
+
+          - label: Gallery
+            name: gallery
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Image, name: image, widget: image, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Tag, name: tag, widget: string, required: false }

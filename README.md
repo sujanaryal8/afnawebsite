@@ -1,8 +1,8 @@
 # AFNA Website and CMS
 
-The AFNA site uses Laravel 13, Blade, SQLite, and the existing Tailwind CDN design. PHP 8.3 or newer is required (Laravel 13 does not support PHP 8.2). Enable PHP extensions for SQLite/PDO SQLite, GD, Fileinfo, ZIP, OpenSSL, and Mbstring.
+The public AFNA site is a static GitHub Pages frontend driven by `data/content.json`. This repository also contains an optional Laravel 13 CMS/backend for PHP hosting. GitHub Pages cannot run Laravel or PHP; use the Decap dashboard below for GitHub-hosted content editing. The optional Laravel app requires PHP 8.3 or newer and SQLite/PDO SQLite, GD, Fileinfo, ZIP, OpenSSL, and Mbstring extensions.
 
-## Run locally
+## Run the optional Laravel app locally
 
 Install PHP and Composer (Laravel Herd is a convenient Windows option), then run these commands from this folder:
 
@@ -19,7 +19,7 @@ On macOS/Linux, use `cp .env.example .env` for the second command. Open the webs
 
 The seeder creates `admin@afna.test` with password `password`. This is a local-only starter login: sign in, open **Account & Backup**, and change the login email (username) and password before deployment.
 
-## Use the CMS
+## Laravel CMS (optional PHP hosting)
 
 - **Colors & Fonts:** pick a palette, adjust site colors and fonts, and upload the logo.
 - **Hero:** add, remove, reorder, and caption photos; set rotation and overlay.
@@ -33,14 +33,21 @@ The homepage's **View More Profiles**, **View More News & Events**, and **View M
 
 The right-hand iframe previews the real page as you edit; **Save** persists your changes. The browser also keeps a draft while you work. Contact submissions are stored in the database; email notifications are sent when mail is configured.
 
-## Connect GitHub Pages to the CMS
+## Edit the GitHub Pages site
 
-GitHub Pages serves the static frontend only; it cannot run Laravel or its database. Deploy this Laravel application on PHP hosting using [DEPLOY.md](./DEPLOY.md), set `AFNA_GITHUB_PAGES_ORIGIN=https://sujanaryal8.github.io` in the Laravel environment, then set `window.AFNA_BACKEND_URL` in `site-config.js` to the deployed Laravel base URL (for example, `https://cms.example.com`). Do not include `/admin` or `/api/site-content` in that value.
+The GitHub Pages frontend reads `data/content.json`; updates committed to the repository are published by GitHub Pages. Open the **CMS Admin** link on the site to use the Decap dashboard. It supports the site's text, colors, logo, hero slides, popups, committee, ambassador profiles, news, gallery, and full-page headings. Uploaded images are committed under `uploads/`. Leave `window.AFNA_BACKEND_URL` blank in `site-config.js` for this GitHub-backed setup.
 
-The static site then reads live, public website content from the Laravel `/api/site-content` endpoint, and the footer's **CMS Admin** link opens the Laravel login. If the backend URL is blank or the API is unavailable, the site uses its checked-in `data/content.json` snapshot. CMS edits appear on GitHub Pages once the backend is deployed and configured. Never place passwords, API keys, or other secrets in `site-config.js`.
+The dashboard uses [Decap Turbo](https://turbo.decapcms.org/) for GitHub authentication. Its documented free plan is limited to one site and one seat. Follow the [Turbo setup guide](https://decapcms.org/docs/turbo-getting-started/) to connect it:
+
+1. Create a Decap Turbo account and organization, connect GitHub, and install the Turbo GitHub App for **only** `sujanaryal8/afnawebsite`.
+2. Create a Turbo site for repository `sujanaryal8/afnawebsite`, branch `main`, and config path `admin/config.yml`. Add `https://sujanaryal8.github.io/afnawebsite/admin/` as its admin interface URL.
+3. Copy the Turbo site ID into `turbo_site_id` in `admin/config.yml`, then commit and publish the change.
+4. Sign in at `https://sujanaryal8.github.io/afnawebsite/admin/` with a Turbo account that has access to this site.
+
+The Turbo site ID is public configuration; never put GitHub passwords, OAuth secrets, or access tokens in this repository. Decap's default publishing mode commits edits directly to `main`, which triggers a Pages update. GitHub Pages cannot run Laravel/PHP or process contact form submissions; [DEPLOY.md](./DEPLOY.md) remains the optional PHP-hosting route for Laravel features.
 
 ## Deploy
 
-Keep the menu route folders, full-directory page folders, `route-loader.js`, `site-config.js`, `content-client.js`, `collection-loader.js`, `collection.css`, and the `data` directory alongside `index.html` when publishing to GitHub Pages. Menu clicks scroll to the selected section without changing the URL. **View More** links open separate pages containing all CMS entries.
+Keep the menu route folders, full-directory page folders, `admin/`, `route-loader.js`, `site-config.js`, `content-client.js`, `collection-loader.js`, `collection.css`, the `data` directory, and `uploads/` alongside `index.html` when publishing to GitHub Pages. Menu clicks scroll to the selected section without changing the URL. **View More** links open separate pages containing all CMS entries.
 
 See [DEPLOY.md](./DEPLOY.md) for cPanel deployment instructions.

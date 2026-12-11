@@ -20,9 +20,6 @@
     const contentApiUrl = backendBaseUrl
         ? new URL('api/site-content', backendBaseUrl).href
         : '';
-    window.AFNA_CMS_LOGIN_URL = backendBaseUrl
-        ? new URL('admin/login', backendBaseUrl).href
-        : '';
 
     async function fetchJson(url) {
         const response = await fetch(url, {
@@ -52,16 +49,7 @@
         const link = document.getElementById('cmsAdminLink');
         if (!link) return;
 
-        if (!window.AFNA_CMS_LOGIN_URL) {
-            link.removeAttribute('href');
-            link.setAttribute('aria-disabled', 'true');
-            link.title = 'Set AFNA_BACKEND_URL in site-config.js to enable CMS access.';
-            link.classList.add('opacity-60', 'cursor-not-allowed');
-
-            return;
-        }
-
-        link.href = window.AFNA_CMS_LOGIN_URL;
+        link.href = `${siteBasePath}admin/`;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
     };
