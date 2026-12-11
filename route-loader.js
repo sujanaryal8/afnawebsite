@@ -1,6 +1,7 @@
 (() => {
     const pathSegments = location.pathname.split('/').filter(Boolean);
     const basePath = pathSegments[0] === 'afnawebsite' ? '/afnawebsite/' : '/';
+    const siteRoot = new URL(basePath, location.origin);
 
     fetch(`${basePath}index.html`)
         .then(response => {
@@ -9,7 +10,13 @@
             return response.text();
         })
         .then(html => {
-            const page = html.replace(/<head([^>]*)>/i, `<head$1><base href="${basePath}">`);
+            const page = html
+                .replace(/<head([^>]*)>/i, `<head$1><base href="${siteRoot.pathname}">`)
+                .replace(/\bhref=(["'])(.*?)\1/gi, (attribute, quote, href) => {
+                    if (!href || /^(?:[a-z][a-z\d+.-]*:|\/\/|\/|#)/i.test(href)) return attribute;
+
+                    return `href=${quote}${new URL(href, siteRoot).href}${quote}`;
+                });
             document.open();
             document.write(page);
             document.close();
