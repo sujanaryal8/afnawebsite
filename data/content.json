@@ -104,16 +104,16 @@
     {
       "badge": "Envoy",
       "summary": "Replace this with a short summary of the ambassador's diplomatic career and contributions.",
-      "bio": "Replace this with the full diplomatic biography shown when 'Read Full Bio' is clicked.",
-      "name": "Amb. [Full Name 1]",
-      "short_name": "Amb. [Name 1]",
-      "full_post": "Country A | 20XX â€“ 20XX",
+      "bio": "Dr. Shankar Prasad Sharma is a distinguished Nepali economist, diplomat and public policy expert with extensive national and international experience. He served as Ambassador of Nepal to India (2022–2026) and previously to the United States (2009–2014). He was Vice-Chairman of Nepal’s National Planning Commission (2002–2006), where he contributed to major economic policy and planning reforms. He also served as Senior Economic Advisor to the Ministry of Finance, Professor of Economics at Tribhuvan University, and Senior Economist at the Institute of Southeast Asian Studies, Singapore. He holds a PhD in Economics from the University of Hawaii. ",
+      "name": "Amb. Dr. Shankar Sharma",
+      "short_name": "Amb. Dr. Shankar Sharma",
+      "full_post": "India | 2022-2024",
       "gradient": "from-afna-primary to-afna-dark",
       "photo": "",
-      "sub_line": "Joint Secretary, MoFA",
-      "host_mission": "Country A",
+      "sub_line": "President, AFNA",
+      "host_mission": "India",
       "tag": "Career Diplomat",
-      "host_label": "Host Mission",
+      "host_label": "",
       "role_line": "Former Ambassador"
     },
     {
