@@ -35,6 +35,6 @@ The right-hand iframe previews the real page as you edit; **Save** persists your
 
 ## Deploy
 
-GitHub Pages menu destinations use clean paths such as `/afnawebsite/gallery/`. Keep the route folders, full-directory page folders, `route-loader.js`, `collection-loader.js`, `collection.css`, and the `data` directory alongside `index.html` when publishing. Menu routes load the shared homepage and scroll to the selected section; **View More** routes load all entries from `data/content.json`.
+Keep the menu route folders, full-directory page folders, `route-loader.js`, `collection-loader.js`, `collection.css`, and the `data` directory alongside `index.html` when publishing to GitHub Pages. Menu clicks scroll to the selected section without changing the URL. **View More** links open separate pages containing all entries from `data/content.json`.
 
 See [DEPLOY.md](./DEPLOY.md) for cPanel deployment instructions.

@@ -918,6 +918,8 @@
             return routeSections[route] ? route : 'home';
         }
 
+        let selectedRoute = routeFromPath();
+
         function showRoute(route, behavior = 'smooth') {
             const section = document.getElementById(routeSections[route] || routeSections.home);
             if (!section) return;
@@ -938,12 +940,15 @@
 
                 event.preventDefault();
                 const route = link.dataset.routeTarget;
-                history.pushState({ route }, '', link.href);
+                selectedRoute = route;
                 showRoute(route);
             });
         });
 
-        window.addEventListener('popstate', () => showRoute(routeFromPath(), 'instant'));
+        window.addEventListener('popstate', () => {
+            selectedRoute = routeFromPath();
+            showRoute(selectedRoute, 'instant');
+        });
 
         const sectionRoutes = Object.fromEntries(
             Object.entries(routeSections).map(([route, section]) => [section, route]),
@@ -958,7 +963,7 @@
 
         async function initializeSite() {
             await loadSiteContent();
-            showRoute(routeFromPath(), 'instant');
+            showRoute(selectedRoute, 'instant');
             if (!new URLSearchParams(location.search).has('preview') && popupAuto) {
                 setTimeout(() => openWelcomePopup(0), popupDelay);
             }
