@@ -156,15 +156,13 @@
       "role_line": "Former Ambassador"
     },
     {
-      "bio": "Amb. Vijay Kant Karna is a veteran diplomat, academic, and strategic expert who serves as the Executive Chairperson of the Centre for Social Innovation and Foreign Policy (CESIF), Nepal. A former Professor of Political Science at Tribhuvan University and editor of a national English daily, his extensive career includes serving as Nepal's Ambassador to Denmark (2008–2012) and worked as a UNDP Senior Facilitator for its Conflict Prevention Program.",
       "name": "Amb. Vijay Kant Karn",
       "short_name": "Amb. Vijay Kant Karn",
-      "full_post": "Denmark | 2008-2012",
-      "gradient": "from-afna-primary to-afna-dark",
-      "photo": "uploads/amb-vijay-kant-karn.jpg",
       "host_mission": "Denmark",
-      "tag": "",
-      "role_line": "Former Ambassador"
+      "full_post": "Denmark | 2008-2012",
+      "photo": "uploads/amb-vijay-kant-karn.jpg",
+      "bio": "Amb. Vijay Kant Karna is a veteran diplomat, academic, and strategic expert who serves as the Executive Chairperson of the Centre for Social Innovation and Foreign Policy (CESIF), Nepal. A former Professor of Political Science at Tribhuvan University and editor of a national English daily, his extensive career includes serving as Nepal's Ambassador to Denmark (2008–2012) and worked as a UNDP Senior Facilitator for its Conflict Prevention Program.",
+      "gradient": "from-afna-primary to-afna-dark"
     }
   ],
   "news_events": [],
